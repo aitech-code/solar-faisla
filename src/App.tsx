@@ -6,6 +6,7 @@ import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { QuotesPage } from './pages/QuotesPage'
 
 /*
   Page map. Sections that are not built yet show an honest
@@ -22,7 +23,15 @@ export default function App() {
               <Route
                 key={section.id}
                 path={section.path.slice(1)}
-                element={section.id === 'calculator' ? <CalculatorPage /> : <ComingSoonPage section={section} />}
+                element={
+                  section.id === 'calculator' ? (
+                    <CalculatorPage />
+                  ) : section.id === 'quotes' ? (
+                    <QuotesPage />
+                  ) : (
+                    <ComingSoonPage section={section} />
+                  )
+                }
               />
             ))}
             <Route path="*" element={<NotFoundPage />} />
