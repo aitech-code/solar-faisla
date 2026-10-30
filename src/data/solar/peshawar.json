@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "peshawar",
+  "cityName": "Peshawar",
+  "latitude": 34.01444,
+  "longitude": 71.5675,
+  "coordinateSource": "Wikipedia infobox, 'Peshawar' (34°00′52″N 71°34′03″E), read 2026-10-30",
+  "monthlyKWhPerKWp": [
+    127.1,
+    118.26,
+    137.02,
+    142.51,
+    143.61,
+    132.99,
+    118.49,
+    121.4,
+    132.2,
+    143.1,
+    130.53,
+    132.96
+  ],
+  "annualKWhPerKWp": 1580.2,
+  "tiltDeg": 35,
+  "azimuthDeg": -5,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=34.01444&lon=71.5675&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-30T11:07:18.373Z"
+}

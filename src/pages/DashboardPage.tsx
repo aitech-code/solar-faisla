@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/useLanguage'
-import { SECTIONS } from '../navigation'
+import { CURRENT_PHASE, SECTIONS } from '../navigation'
 
 /** Module A: dashboard. Tools show which phase makes them available — nothing pretends to work early. */
 export function DashboardPage() {
@@ -78,9 +78,15 @@ function ToolCard({ to, icon, title, desc, phase }: { to: string; icon: string; 
       </span>
       <span className="font-bold text-slate-900">{title}</span>
       <span className="text-sm text-slate-600">{desc}</span>
-      <span className="mt-auto inline-flex w-fit rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
-        {t('comingInPhase', { phase })}
-      </span>
+      {phase <= CURRENT_PHASE ? (
+        <span className="mt-auto inline-flex w-fit rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-800">
+          {t('availableNow')}
+        </span>
+      ) : (
+        <span className="mt-auto inline-flex w-fit rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
+          {t('comingInPhase', { phase })}
+        </span>
+      )}
     </Link>
   )
 }

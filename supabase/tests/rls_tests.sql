@@ -320,4 +320,7 @@ begin
   raise notice 'ALL TESTS PASSED';
 end $$;
 
+-- Shown as a result row (Supabase's SQL Editor does not display notices).
+select 'ALL TESTS PASSED' as result;
+
 rollback;

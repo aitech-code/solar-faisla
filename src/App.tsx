@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { ROUTES } from './navigation'
+import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -18,7 +19,11 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<DashboardPage />} />
             {ROUTES.map((section) => (
-              <Route key={section.id} path={section.path.slice(1)} element={<ComingSoonPage section={section} />} />
+              <Route
+                key={section.id}
+                path={section.path.slice(1)}
+                element={section.id === 'calculator' ? <CalculatorPage /> : <ComingSoonPage section={section} />}
+              />
             ))}
             <Route path="*" element={<NotFoundPage />} />
           </Route>

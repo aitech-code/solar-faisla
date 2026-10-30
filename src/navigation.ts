@@ -14,10 +14,13 @@ export interface Section {
   inBottomBar: boolean
 }
 
+/** Highest phase delivered so far: sections up to this phase are usable. */
+export const CURRENT_PHASE = 4
+
 export const SECTIONS: Section[] = [
   { id: 'calculator', path: '/calculator', navKey: 'nav_calculator', titleKey: 'card_calculator_title', descKey: 'card_calculator_desc', icon: '☀', phase: 4, inBottomBar: true },
-  { id: 'bills', path: '/bills', navKey: 'nav_bills', titleKey: 'card_bills_title', descKey: 'card_bills_desc', icon: '🧾', phase: 4, inBottomBar: false },
-  { id: 'consumption', path: '/bills', navKey: 'nav_bills', titleKey: 'card_consumption_title', descKey: 'card_consumption_desc', icon: '📊', phase: 4, inBottomBar: false },
+  { id: 'bills', path: '/calculator', navKey: 'nav_bills', titleKey: 'card_bills_title', descKey: 'card_bills_desc', icon: '🧾', phase: 4, inBottomBar: false },
+  { id: 'consumption', path: '/calculator', navKey: 'nav_bills', titleKey: 'card_consumption_title', descKey: 'card_consumption_desc', icon: '📊', phase: 4, inBottomBar: false },
   { id: 'quotes', path: '/quotes', navKey: 'nav_quotes', titleKey: 'card_quotes_title', descKey: 'card_quotes_desc', icon: '⚖', phase: 5, inBottomBar: true },
   { id: 'finance', path: '/finance', navKey: 'nav_finance', titleKey: 'card_finance_title', descKey: 'card_finance_desc', icon: '₨', phase: 6, inBottomBar: true },
   { id: 'equipment', path: '/equipment', navKey: 'nav_equipment', titleKey: 'card_equipment_title', descKey: 'card_equipment_desc', icon: '🔌', phase: 7, inBottomBar: false },
