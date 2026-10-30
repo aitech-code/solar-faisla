@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+  Solar Faisla design tokens (emerald & white).
+  Tailwind turns these into classes such as bg-brand-700, text-sun-400.
+*/
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-sun-300: #fcd34d;
+  --color-sun-400: #fbbf24;
+
+  /* System fonts: no download, fast on slow connections. Android's Noto fonts render Urdu. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #f6faf8;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  font-size: 1.0625rem;
+  line-height: 2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun-400);
+  outline-offset: 2px;
+}
