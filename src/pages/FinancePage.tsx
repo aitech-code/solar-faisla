@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
 import { PESHAWAR_SOLAR } from '../data/solarResource'
-import { EXPORT_RATE_INFO, PESCO_RESIDENTIAL_FEB_2026 as TARIFF, type ResidentialCategory } from '../data/tariffs'
+import { useReferenceData } from '../data/referenceContext'
+import type { ResidentialCategory } from '../data/tariffs'
 import { runScenario, type ScenarioResult } from '../engine/finance'
 import { QUOTES_STORAGE_KEY, restoreQuotes, summarizeQuote } from '../engine/quotes'
 import type { TranslationKey } from '../i18n/translations'
@@ -51,6 +52,8 @@ interface ScenarioRow {
 
 export function FinancePage() {
   const { t } = useLanguage()
+  const reference = useReferenceData()
+  const TARIFF = reference.tariff
   const [form, setForm] = useState<FinanceForm>(loadFinance)
   const [selectedKey, setSelectedKey] = useState<string>('calc')
   useEffect(() => {
@@ -81,7 +84,7 @@ export function FinancePage() {
   const quotes = useMemo(() => loadQuotes(), [])
 
   const billingBase = house.sanctionedLoadKW ? { sanctionedLoadKW: house.sanctionedLoadKW, phase: house.phase ?? ('single' as const) } : null
-  const parsed = parseFinanceForm(form, billingBase, TARIFF)
+  const parsed = parseFinanceForm(form, billingBase, TARIFF, reference.exportRate.rate)
   const regime = exportRegimeFor(house.phase, NEPRA_PROSUMER_2026.eligiblePhases)
   const missing: TranslationKey[] = []
   if (!house.consumption) missing.push('fin_need_units')
@@ -142,7 +145,12 @@ export function FinancePage() {
       : t('fin_cal_incomplete')
   }
 
-  const field = (key: FinanceField | 'calUnits' | 'calBill' | 'suggestedSystemCost', labelKey: TranslationKey, hintKey?: TranslationKey) => {
+  const field = (
+    key: FinanceField | 'calUnits' | 'calBill' | 'suggestedSystemCost',
+    labelKey: TranslationKey,
+    hintKey?: TranslationKey,
+    placeholder?: string,
+  ) => {
     const id = `fin-${key}`
     // The calibration error is shown once, under the amount field.
     const bad = key === 'calUnits' || key === 'calBill' ? parsed.errors.calibration === true : parsed.errors[key] === true
@@ -159,6 +167,7 @@ export function FinancePage() {
           dir="ltr"
           autoComplete="off"
           value={form[key]}
+          placeholder={placeholder}
           onChange={(e) => update({ [key]: e.target.value } as Partial<FinanceForm>)}
           aria-invalid={bad}
           aria-describedby={hintKey || bad ? `${id}-hint` : undefined}
@@ -173,7 +182,7 @@ export function FinancePage() {
                   ? t('q_fieldBad')
                   : calibrationMessage()
               : hintKey
-                ? t(hintKey)
+                ? t(hintKey, { rate: reference.exportRate.rate })
                 : null}
           </p>
         )}
@@ -188,8 +197,14 @@ export function FinancePage() {
         <p className="mt-1 text-slate-700">{t('fin_intro')}</p>
       </header>
 
-      <Notice tone="ok">
-        {t('fin_tariffSource', { ref: TARIFF.source.reference, date: TARIFF.source.documentDate })}
+      <Notice tone={TARIFF.verification.status === 'verified' ? 'ok' : 'warn'}>
+        {t(TARIFF.verification.status === 'verified' ? 'fin_tariffSource' : 'fin_tariffUnverified', {
+          ref: TARIFF.source.reference,
+          date: TARIFF.source.documentDate || TARIFF.effectiveFrom,
+        })}{' '}
+        <Link to="/rules" className="font-semibold underline">
+          {t('fin_seeRules')}
+        </Link>
       </Notice>
 
       {missing.length > 0 && (
@@ -234,7 +249,7 @@ export function FinancePage() {
 
       <Card title={t('fin_sec_assumptions')}>
         <div className="grid gap-3 sm:grid-cols-2">
-          {regime === 'net_billing' && field('exportRate', 'fin_exportRate', 'fin_exportRate_hint')}
+          {regime === 'net_billing' && field('exportRate', 'fin_exportRate', 'fin_exportRate_hint', String(reference.exportRate.rate))}
           {field('daytimePct', 'fin_daytime', 'fin_daytime_hint')}
           {house.sanctionedLoadKW !== null && house.sanctionedLoadKW >= TARIFF.touFromSanctionedKW && field('peakPct', 'fin_peak', 'fin_peak_hint')}
           {field('batteryUsablePct', 'fin_batteryUsable')}
@@ -247,7 +262,11 @@ export function FinancePage() {
       </Card>
 
       {regime === 'net_billing' ? (
-        <Notice tone="warn">{t('fin_exportUnverified', { source: EXPORT_RATE_INFO.source })}</Notice>
+        reference.exportRate.verified ? (
+          <Notice tone="ok">{t('fin_exportVerified', { rate: reference.exportRate.rate, source: reference.exportRate.source })}</Notice>
+        ) : (
+          <Notice tone="warn">{t('fin_exportUnverified', { source: reference.exportRate.source })}</Notice>
+        )
       ) : (
         <Notice tone="warn">{t(house.phase === null ? 'fin_regime_unknown' : 'fin_regime_noExport')}</Notice>
       )}

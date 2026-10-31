@@ -28,7 +28,7 @@ export const DEFAULT_FINANCE_FORM: FinanceForm = {
   category: 'unprotected',
   calUnits: '',
   calBill: '',
-  exportRate: String(EXPORT_RATE_INFO.defaultRate),
+  exportRate: '', // empty = use the current reference export rate
   daytimePct: '50',
   peakPct: '20',
   batteryUsablePct: '90',
@@ -65,12 +65,17 @@ export function parseFinanceForm(
   f: FinanceForm,
   billingBase: Omit<BillingOptions, 'category' | 'peakShare'> | null,
   tariff: ResidentialTariff,
+  defaultExportRate: number = EXPORT_RATE_INFO.defaultRate,
 ): FinanceParsed {
   const errors: FinanceParsed['errors'] = {}
   const values = {} as Record<FinanceField, number>
   for (const key of Object.keys(FINANCE_RANGES) as FinanceField[]) {
     const v = parseField(f[key])
     const r = FINANCE_RANGES[key]
+    if (key === 'exportRate' && v.kind === 'empty') {
+      values.exportRate = defaultExportRate
+      continue
+    }
     if (v.kind === 'number' && v.value >= r.min && v.value <= r.max && (key !== 'years' || Number.isInteger(v.value))) {
       values[key] = v.value
     } else {

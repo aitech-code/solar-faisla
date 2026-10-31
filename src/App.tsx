@@ -1,13 +1,20 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { ReferenceDataProvider } from './data/ReferenceDataProvider'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { ROUTES } from './navigation'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { EquipmentPage } from './pages/EquipmentPage'
 import { FinancePage } from './pages/FinancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { QuotesPage } from './pages/QuotesPage'
+import { RulesPage } from './pages/RulesPage'
+
+// Admin (with the full Supabase library) is downloaded only when someone opens /admin.
+const AdminPage = lazy(() => import('./admin/AdminPage'))
 
 /*
   Page map. Sections that are not built yet show an honest
@@ -16,8 +23,17 @@ import { QuotesPage } from './pages/QuotesPage'
 export default function App() {
   return (
     <LanguageProvider>
+      <ReferenceDataProvider>
       <BrowserRouter>
         <Routes>
+          <Route
+            path="admin"
+            element={
+              <Suspense fallback={<p className="p-6">Loading…</p>}>
+                <AdminPage />
+              </Suspense>
+            }
+          />
           <Route element={<Layout />}>
             <Route index element={<DashboardPage />} />
             {ROUTES.map((section) => (
@@ -31,6 +47,10 @@ export default function App() {
                     <QuotesPage />
                   ) : section.id === 'finance' ? (
                     <FinancePage />
+                  ) : section.id === 'equipment' ? (
+                    <EquipmentPage />
+                  ) : section.id === 'rules' ? (
+                    <RulesPage />
                   ) : (
                     <ComingSoonPage section={section} />
                   )
@@ -41,6 +61,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </ReferenceDataProvider>
     </LanguageProvider>
   )
 }
