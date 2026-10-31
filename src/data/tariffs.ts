@@ -39,14 +39,17 @@ export interface ResidentialTariff {
 
 export const PESCO_RESIDENTIAL_FEB_2026: ResidentialTariff = {
   id: 'xwdisco-a1-2026-02',
-  name: 'A-1 Residential (XWDISCOs incl. PESCO)',
-  discos: ['PESCO', 'TESCO', 'IESCO', 'LESCO', 'GEPCO', 'FESCO', 'MEPCO', 'HESCO', 'SEPCO', 'QESCO', 'HAZECO'],
+  name: 'A-1 Residential (all XWDISCOs and K-Electric)',
+  // Annex-A-1 is the "national average uniform" schedule for the XWDISCOs; Annex-C
+  // ("GoP Applicable Schedule of Tariff for K-Electric Consumers", page 20) has the
+  // same residential rates and fixed charges, so one record covers the whole country.
+  discos: ['PESCO', 'TESCO', 'IESCO', 'LESCO', 'GEPCO', 'FESCO', 'MEPCO', 'HESCO', 'SEPCO', 'QESCO', 'HAZECO', 'KE'],
   effectiveFrom: '2026-02-12', // notified "immediately" on 12 Feb 2026
   source: {
     title: 'Ministry of Energy notification of NEPRA decision dated 11 Feb 2026 (rationalization of tariff of XWDISCOs and K-Electric)',
     reference: 'S.R.O. 279(I)/2026',
     documentDate: '2026-02-12',
-    location: 'Annex-A-1, A-1 Residential, column D (PDF page 15); same rates in Annex-C (page 20)',
+    location: 'Annex-A-1, A-1 Residential, column D (PDF page 15, XWDISCOs); same rates in Annex-C for K-Electric (page 20)',
   },
   verification: {
     status: 'verified',

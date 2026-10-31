@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  SOLAR_DATA_POINT,
   distanceKm,
   formatStampTime,
   googleMapsUrl,
@@ -37,12 +36,14 @@ describe('parseCoordinates', () => {
   })
 })
 
+const PESHAWAR = { lat: 34.01444, lng: 71.5675 }
+
 describe('distance and links', () => {
   it('measures Peshawar to Islamabad as roughly 150 km', () => {
-    const d = distanceKm(SOLAR_DATA_POINT, { lat: 33.6844, lng: 73.0479 })
+    const d = distanceKm(PESHAWAR, { lat: 33.6844, lng: 73.0479 })
     expect(d).toBeGreaterThan(140)
     expect(d).toBeLessThan(160)
-    expect(distanceKm(SOLAR_DATA_POINT, SOLAR_DATA_POINT)).toBe(0)
+    expect(distanceKm(PESHAWAR, PESHAWAR)).toBe(0)
   })
   it('builds a Google Maps search link', () => {
     expect(googleMapsUrl(34.01444, 71.5675)).toBe('https://www.google.com/maps/search/?api=1&query=34.014440,71.567500')

@@ -5,9 +5,7 @@
 
 export const SITE_STORAGE_KEY = 'solar-faisla:site:v1'
 
-/** Peshawar reference point used for the solar data (scripts/cities.json). */
-export const SOLAR_DATA_POINT = { lat: 34.01444, lng: 71.5675 }
-/** Beyond this distance the Peshawar solar data may not represent the site well. */
+/** Beyond this distance from the nearest supported city, its solar data may not represent the site well. */
 export const SOLAR_DATA_RADIUS_KM = 50
 
 export interface SiteLocation {

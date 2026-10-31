@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "sargodha",
+  "cityName": "Sargodha",
+  "latitude": 32.074,
+  "longitude": 72.6861,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    132.49,
+    129.56,
+    147.29,
+    147.36,
+    144.53,
+    128.92,
+    115.56,
+    119.12,
+    127.96,
+    145.04,
+    136.05,
+    139.56
+  ],
+  "annualKWhPerKWp": 1613.4,
+  "tiltDeg": 34,
+  "azimuthDeg": -5,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=32.074&lon=72.6861&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

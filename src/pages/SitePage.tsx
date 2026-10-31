@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { findCity, nearestCity } from '../data/cities'
 import { useLanguage } from '../i18n/useLanguage'
+import { loadStoredForm, storeForm } from '../lib/calculatorForm'
 import {
   EMPTY_SITE,
-  SOLAR_DATA_POINT,
   SOLAR_DATA_RADIUS_KM,
-  distanceKm,
   formatLatLng,
   formatStampTime,
   googleMapsUrl,
@@ -33,7 +33,8 @@ type GpsState = 'idle' | 'working' | 'denied' | 'failed' | 'unsupported'
 
 /** Site and customer details: name, ID, exact location and stamped site photos. All kept on this device. */
 export function SitePage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const [calcCityId, setCalcCityId] = useState(() => loadStoredForm().cityId)
   const [site, setSite] = useState<SiteDetails>(() => {
     const s = loadSite()
     return s.customerId ? s : { ...s, customerId: newCustomerId() }
@@ -122,7 +123,12 @@ export function SitePage() {
   }
 
   const loc = site.location
-  const farKm = loc ? distanceKm(SOLAR_DATA_POINT, loc) : 0
+  const nearest = loc ? nearestCity(loc.lat, loc.lng) : null
+  const applyNearestCity = () => {
+    if (!nearest) return
+    storeForm({ ...loadStoredForm(), cityId: nearest.city.id })
+    setCalcCityId(nearest.city.id)
+  }
   const full = photos.length >= MAX_PHOTOS
 
   return (
@@ -177,8 +183,25 @@ export function SitePage() {
                 {t('site_removeLocation')}
               </button>
             </div>
-            {farKm > SOLAR_DATA_RADIUS_KM && (
-              <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900">{t('site_farWarning', { km: Math.round(farKm) })}</p>
+            {nearest && (
+              <div className="mt-3 text-sm">
+                <p>{t('site_nearest', { city: nearest.city[language], km: Math.round(nearest.km) })}</p>
+                {calcCityId === nearest.city.id ? (
+                  <p className="mt-1 font-semibold text-brand-800">✓ {t('site_cityInUse', { city: nearest.city[language] })}</p>
+                ) : (
+                  <>
+                    <p className="mt-1 text-slate-600">{t('site_cityInUse', { city: findCity(calcCityId)[language] })}</p>
+                    <button type="button" onClick={applyNearestCity} className={buttonClass + ' mt-2 bg-white text-brand-800 ring-1 ring-brand-200'}>
+                      {t('site_useCity', { city: nearest.city[language] })}
+                    </button>
+                  </>
+                )}
+                {nearest.km > SOLAR_DATA_RADIUS_KM && (
+                  <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-amber-900">
+                    {t('site_farWarning', { km: Math.round(nearest.km), city: nearest.city[language] })}
+                  </p>
+                )}
+              </div>
             )}
           </div>
         )}

@@ -2,12 +2,15 @@
   Calculator form: turns what the user typed (text) into checked numbers,
   runs the engine, and remembers the form on this device (local-first).
 */
+import { DEFAULT_CITY_ID, isCityId } from '../data/cities'
 import type { ConnectionPhase, RegulatoryRule } from '../data/regulations'
 import type { SolarResource } from '../data/solarResource'
 import { analyzeConsumption, MONTHS_IN_YEAR, type ConsumptionResult } from '../engine/consumption'
 import { sizeSystem, type SizingResult } from '../engine/sizing'
 
 export interface CalculatorForm {
+  /** Supported city id (src/data/cities.ts); decides the solar data. */
+  cityId: string
   months: string[] // 12 entries, January..December
   phase: ConnectionPhase | 'unknown'
   sanctionedLoadKW: string
@@ -27,6 +30,7 @@ export const ASSUMPTIONS = {
 } as const
 
 export const DEFAULT_FORM: CalculatorForm = {
+  cityId: DEFAULT_CITY_ID,
   months: Array(MONTHS_IN_YEAR).fill(''),
   phase: 'unknown',
   sanctionedLoadKW: '',
@@ -127,6 +131,8 @@ export function restoreForm(raw: string | null): CalculatorForm {
       Array.isArray(o.months) && o.months.length === MONTHS_IN_YEAR ? o.months.map((m) => str(m, '')) : DEFAULT_FORM.months
     const phase = o.phase === 'single' || o.phase === 'three' ? o.phase : 'unknown'
     return {
+      // Forms saved before cities were added were for Peshawar.
+      cityId: isCityId(o.cityId) ? o.cityId : DEFAULT_CITY_ID,
       months,
       phase,
       sanctionedLoadKW: str(o.sanctionedLoadKW, ''),

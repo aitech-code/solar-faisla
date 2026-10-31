@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "karachi",
+  "cityName": "Karachi",
+  "latitude": 24.8607,
+  "longitude": 67.0011,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    160.22,
+    151.67,
+    166.35,
+    158.93,
+    152.45,
+    125.77,
+    107.65,
+    104.94,
+    128.19,
+    154.91,
+    150.74,
+    156.87
+  ],
+  "annualKWhPerKWp": 1718.7,
+  "tiltDeg": 29,
+  "azimuthDeg": -1,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=24.8607&lon=67.0011&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

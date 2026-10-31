@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "islamabad",
+  "cityName": "Islamabad",
+  "latitude": 33.6844,
+  "longitude": 73.0479,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    129.65,
+    120.66,
+    141.58,
+    144.58,
+    144.48,
+    130.91,
+    115.11,
+    121.14,
+    132.9,
+    146.93,
+    134.29,
+    137.97
+  ],
+  "annualKWhPerKWp": 1600.2,
+  "tiltDeg": 35,
+  "azimuthDeg": -7,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=33.6844&lon=73.0479&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

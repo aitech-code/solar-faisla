@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "lahore",
+  "cityName": "Lahore",
+  "latitude": 31.5204,
+  "longitude": 74.3587,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    131.1,
+    131.79,
+    151.32,
+    147.81,
+    142.76,
+    126.06,
+    110.49,
+    115.51,
+    126.1,
+    147.28,
+    138.09,
+    139.04
+  ],
+  "annualKWhPerKWp": 1607.3,
+  "tiltDeg": 34,
+  "azimuthDeg": -5,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.5204&lon=74.3587&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

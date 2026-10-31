@@ -35,7 +35,7 @@ const en: GuideSection[] = [
     icon: '⚡',
     title: 'Inverters',
     points: [
-      { heading: 'On-grid', text: 'Works only while PESCO supply is on — it switches off during load-shedding for safety. This is the type used for net billing.' },
+      { heading: 'On-grid', text: 'Works only while grid supply is on — it switches off during load-shedding for safety. This is the type used for net billing.' },
       { heading: 'Hybrid', text: 'Works with the grid and a battery, and can give backup during outages. Ask whether the exact model is accepted for net billing.' },
       { heading: 'Off-grid', text: 'Runs from panels and batteries without selling to the grid.' },
       { heading: 'Single-phase or three-phase', text: 'The inverter must match your connection. Under the 2026 regulations only three-phase (400 V) or 11 kV consumers can apply for net billing (regulation 2(1)(v)).' },
@@ -52,7 +52,7 @@ const en: GuideSection[] = [
       { heading: 'Lead-acid / tubular', text: 'Cheaper and heavier. Usually only about half the capacity should be used regularly, and flooded types need water topping-up.' },
       { heading: 'kWh, not Ah', text: 'Compare batteries in kWh: kWh = volts × Ah ÷ 1000. For example, 51.2 V × 100 Ah = 5.12 kWh.' },
       { heading: 'Cycle claims', text: 'A figure like "6,000 cycles" depends on how deeply the battery is discharged and on temperature. Ask for those conditions and for the warranty in years.' },
-      { heading: 'Is a battery worth it now?', text: 'Under the 2026 rules, units you send to PESCO earn much less than units you buy cost, so storing midday solar for the evening saves more than before. Batteries are still expensive: compare payback on the Savings page.' },
+      { heading: 'Is a battery worth it now?', text: 'Under the 2026 rules, units you send to the grid earn much less than units you buy cost, so storing midday solar for the evening saves more than before. Batteries are still expensive: compare payback on the Savings page.' },
     ],
   },
   {
@@ -74,8 +74,8 @@ const en: GuideSection[] = [
     title: 'Before you sign',
     points: [
       { heading: 'Exact equipment', text: 'Brand and model number of every panel, inverter and battery — no "or equivalent".' },
-      { heading: 'Documents', text: 'Datasheets, warranty documents and a single-line diagram (also needed for the PESCO application).' },
-      { heading: 'Net billing', text: 'Who prepares the PESCO application, who pays the fees and meter, and the expected time.' },
+      { heading: 'Documents', text: 'Datasheets, warranty documents and a single-line diagram (also needed for the net-billing application).' },
+      { heading: 'Net billing', text: 'Who prepares the application to the electricity company, who pays the fees and meter, and the expected time.' },
       { heading: 'Price and payment', text: 'A fixed price with a validity date, and payments in stages linked to delivery and installation.' },
       { heading: 'After installation', text: 'Workmanship warranty, free service period and the cost of service after that — in writing.' },
     ],
@@ -100,7 +100,7 @@ const ur: GuideSection[] = [
     icon: '⚡',
     title: 'انورٹرز',
     points: [
-      { heading: 'آن گرڈ', text: 'صرف پیسکو کی بجلی موجود ہونے پر کام کرتا ہے — حفاظت کے لیے لوڈشیڈنگ میں بند ہو جاتا ہے۔ نیٹ بلنگ کے لیے یہی قسم استعمال ہوتی ہے۔' },
+      { heading: 'آن گرڈ', text: 'صرف گرڈ کی بجلی موجود ہونے پر کام کرتا ہے — حفاظت کے لیے لوڈشیڈنگ میں بند ہو جاتا ہے۔ نیٹ بلنگ کے لیے یہی قسم استعمال ہوتی ہے۔' },
       { heading: 'ہائبرڈ', text: 'گرڈ اور بیٹری دونوں کے ساتھ کام کرتا ہے اور بجلی جانے پر بیک اپ دے سکتا ہے۔ پوچھیں کہ یہ ماڈل نیٹ بلنگ کے لیے قابلِ قبول ہے یا نہیں۔' },
       { heading: 'آف گرڈ', text: 'پینلز اور بیٹریوں سے چلتا ہے، گرڈ کو بجلی نہیں بیچتا۔' },
       { heading: 'سنگل فیز یا تھری فیز', text: 'انورٹر آپ کے کنکشن کے مطابق ہونا چاہیے۔ 2026 کے ضوابط کے تحت صرف تھری فیز (400 وولٹ) یا 11 کے وی صارفین نیٹ بلنگ کی درخواست دے سکتے ہیں (ضابطہ 2(1)(v))۔' },
@@ -117,7 +117,7 @@ const ur: GuideSection[] = [
       { heading: 'لیڈ ایسڈ / ٹیوبلر', text: 'سستی اور بھاری۔ عموماً باقاعدہ صرف تقریباً آدھی گنجائش استعمال کرنی چاہیے، اور پانی والی بیٹریوں میں پانی ڈالنا پڑتا ہے۔' },
       { heading: 'Ah نہیں، kWh', text: 'بیٹریوں کا موازنہ kWh میں کریں: kWh = وولٹ × Ah ÷ 1000۔ مثلاً 51.2 وولٹ × 100 Ah = 5.12 kWh۔' },
       { heading: 'سائیکل کے دعوے', text: '"6,000 سائیکل" جیسا عدد اس پر منحصر ہے کہ بیٹری کتنی گہرائی تک خالی ہو اور درجہ حرارت کیا ہو۔ یہ شرائط اور وارنٹی سالوں میں پوچھیں۔' },
-      { heading: 'کیا اب بیٹری فائدہ مند ہے؟', text: '2026 کے قوانین میں پیسکو کو بھیجے یونٹس کی ادائیگی خریدے یونٹس کی قیمت سے بہت کم ہے، اس لیے دوپہر کی سولر بجلی شام کے لیے محفوظ کرنا پہلے سے زیادہ بچت دیتا ہے۔ بیٹریاں پھر بھی مہنگی ہیں: بچت کے صفحے پر سرمایہ واپسی کا موازنہ کریں۔' },
+      { heading: 'کیا اب بیٹری فائدہ مند ہے؟', text: '2026 کے قوانین میں گرڈ کو بھیجے یونٹس کی ادائیگی خریدے یونٹس کی قیمت سے بہت کم ہے، اس لیے دوپہر کی سولر بجلی شام کے لیے محفوظ کرنا پہلے سے زیادہ بچت دیتا ہے۔ بیٹریاں پھر بھی مہنگی ہیں: بچت کے صفحے پر سرمایہ واپسی کا موازنہ کریں۔' },
     ],
   },
   {
@@ -139,8 +139,8 @@ const ur: GuideSection[] = [
     title: 'دستخط سے پہلے',
     points: [
       { heading: 'درست آلات', text: 'ہر پینل، انورٹر اور بیٹری کا برانڈ اور ماڈل نمبر — "یا اس کے برابر" نہیں۔' },
-      { heading: 'دستاویزات', text: 'ڈیٹا شیٹس، وارنٹی کے کاغذات اور سنگل لائن ڈایاگرام (جو پیسکو کی درخواست کے لیے بھی ضروری ہے)۔' },
-      { heading: 'نیٹ بلنگ', text: 'پیسکو کی درخواست کون تیار کرے گا، فیس اور میٹر کون دے گا، اور کتنا وقت لگے گا۔' },
+      { heading: 'دستاویزات', text: 'ڈیٹا شیٹس، وارنٹی کے کاغذات اور سنگل لائن ڈایاگرام (جو نیٹ بلنگ کی درخواست کے لیے بھی ضروری ہے)۔' },
+      { heading: 'نیٹ بلنگ', text: 'بجلی کمپنی کو درخواست کون تیار کرے گا، فیس اور میٹر کون دے گا، اور کتنا وقت لگے گا۔' },
       { heading: 'قیمت اور ادائیگی', text: 'تاریخ کے ساتھ طے شدہ قیمت، اور ترسیل و تنصیب کے مطابق قسطوں میں ادائیگی۔' },
       { heading: 'تنصیب کے بعد', text: 'کاریگری کی وارنٹی، مفت سروس کی مدت اور اس کے بعد سروس کا خرچ — تحریری طور پر۔' },
     ],

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { DISCOS, findCity } from '../data/cities'
 import { useReferenceData } from '../data/referenceContext'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
 import { MONTHS_IN_YEAR } from '../engine/consumption'
@@ -91,7 +92,7 @@ export function ReportPage() {
         <div>
           <h1 className="text-2xl font-bold text-brand-900">{t('rep_title')}</h1>
           <p className="text-sm text-slate-700">
-            {t('calc_city_value')} · {t('rep_date', { date: today })}
+            {findCity(house.calcForm.cityId)[language]} ({language === 'ur' ? DISCOS[findCity(house.calcForm.cityId).disco].ur : findCity(house.calcForm.cityId).disco === 'KE' ? 'K-Electric' : findCity(house.calcForm.cityId).disco}) · {t('rep_date', { date: today })}
           </p>
         </div>
         <img src="/logo.svg" alt="" width={48} height={48} className="rounded-lg" />

@@ -1,9 +1,182 @@
 [
   {
+    "id": "karachi",
+    "name": "Karachi",
+    "nameUr": "کراچی",
+    "disco": "KE",
+    "latitude": 24.8607,
+    "longitude": 67.0011,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "lahore",
+    "name": "Lahore",
+    "nameUr": "لاہور",
+    "disco": "LESCO",
+    "latitude": 31.5204,
+    "longitude": 74.3587,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "faisalabad",
+    "name": "Faisalabad",
+    "nameUr": "فیصل آباد",
+    "disco": "FESCO",
+    "latitude": 31.4504,
+    "longitude": 73.135,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "rawalpindi",
+    "name": "Rawalpindi",
+    "nameUr": "راولپنڈی",
+    "disco": "IESCO",
+    "latitude": 33.5651,
+    "longitude": 73.0169,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "islamabad",
+    "name": "Islamabad",
+    "nameUr": "اسلام آباد",
+    "disco": "IESCO",
+    "latitude": 33.6844,
+    "longitude": 73.0479,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "multan",
+    "name": "Multan",
+    "nameUr": "ملتان",
+    "disco": "MEPCO",
+    "latitude": 30.1575,
+    "longitude": 71.5249,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "gujranwala",
+    "name": "Gujranwala",
+    "nameUr": "گوجرانوالہ",
+    "disco": "GEPCO",
+    "latitude": 32.1877,
+    "longitude": 74.1945,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
     "id": "peshawar",
     "name": "Peshawar",
+    "nameUr": "پشاور",
+    "disco": "PESCO",
     "latitude": 34.01444,
     "longitude": 71.5675,
     "coordinateSource": "Wikipedia infobox, 'Peshawar' (34°00′52″N 71°34′03″E), read 2026-10-30"
+  },
+  {
+    "id": "quetta",
+    "name": "Quetta",
+    "nameUr": "کوئٹہ",
+    "disco": "QESCO",
+    "latitude": 30.1798,
+    "longitude": 66.975,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "hyderabad",
+    "name": "Hyderabad",
+    "nameUr": "حیدرآباد",
+    "disco": "HESCO",
+    "latitude": 25.396,
+    "longitude": 68.3578,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "sialkot",
+    "name": "Sialkot",
+    "nameUr": "سیالکوٹ",
+    "disco": "GEPCO",
+    "latitude": 32.4945,
+    "longitude": 74.5229,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "bahawalpur",
+    "name": "Bahawalpur",
+    "nameUr": "بہاولپور",
+    "disco": "MEPCO",
+    "latitude": 29.3956,
+    "longitude": 71.6836,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "sargodha",
+    "name": "Sargodha",
+    "nameUr": "سرگودھا",
+    "disco": "FESCO",
+    "latitude": 32.074,
+    "longitude": 72.6861,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "sukkur",
+    "name": "Sukkur",
+    "nameUr": "سکھر",
+    "disco": "SEPCO",
+    "latitude": 27.7052,
+    "longitude": 68.8574,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "larkana",
+    "name": "Larkana",
+    "nameUr": "لاڑکانہ",
+    "disco": "SEPCO",
+    "latitude": 27.557,
+    "longitude": 68.2264,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "rahim-yar-khan",
+    "name": "Rahim Yar Khan",
+    "nameUr": "رحیم یار خان",
+    "disco": "MEPCO",
+    "latitude": 28.4202,
+    "longitude": 70.2952,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "gujrat",
+    "name": "Gujrat",
+    "nameUr": "گجرات",
+    "disco": "GEPCO",
+    "latitude": 32.5731,
+    "longitude": 74.0789,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "abbottabad",
+    "name": "Abbottabad",
+    "nameUr": "ایبٹ آباد",
+    "disco": "PESCO",
+    "latitude": 34.1688,
+    "longitude": 73.2215,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "mardan",
+    "name": "Mardan",
+    "nameUr": "مردان",
+    "disco": "PESCO",
+    "latitude": 34.1986,
+    "longitude": 72.0404,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
+  },
+  {
+    "id": "dera-ismail-khan",
+    "name": "Dera Ismail Khan",
+    "nameUr": "ڈیرہ اسماعیل خان",
+    "disco": "PESCO",
+    "latitude": 31.8314,
+    "longitude": 70.9019,
+    "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site"
   }
 ]

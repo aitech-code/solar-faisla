@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "multan",
+  "cityName": "Multan",
+  "latitude": 30.1575,
+  "longitude": 71.5249,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    144.87,
+    140.39,
+    155.4,
+    150.77,
+    146.52,
+    130.61,
+    121.75,
+    126.31,
+    133.49,
+    150.61,
+    142.43,
+    145.78
+  ],
+  "annualKWhPerKWp": 1688.9,
+  "tiltDeg": 32,
+  "azimuthDeg": -7,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=30.1575&lon=71.5249&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

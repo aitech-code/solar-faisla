@@ -4,7 +4,8 @@
   Report, so both always show the same numbers.
 */
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
-import { PESHAWAR_SOLAR, type SolarResource } from '../data/solarResource'
+import { solarFor } from '../data/cities'
+import type { SolarResource } from '../data/solarResource'
 import type { ResidentialTariff } from '../data/tariffs'
 import type { ConsumptionAnalysis } from '../engine/consumption'
 import { runScenario, type ScenarioResult } from '../engine/finance'
@@ -35,7 +36,7 @@ export interface House {
 
 export function loadHouse(): House {
   const calcForm = loadStoredForm()
-  const solar = PESHAWAR_SOLAR.status === 'ok' ? PESHAWAR_SOLAR.data : null
+  const solar = solarFor(calcForm.cityId)
   const ev = evaluateForm(calcForm, solar, NEPRA_PROSUMER_2026)
   const load = parseField(calcForm.sanctionedLoadKW)
   const shading = parseField(calcForm.shadingPct)

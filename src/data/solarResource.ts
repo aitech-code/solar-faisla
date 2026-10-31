@@ -3,7 +3,6 @@
   The app checks the file before using it; a missing or damaged file shows a
   clear message instead of made-up numbers.
 */
-import peshawarRaw from './solar/peshawar.json'
 
 export interface SolarResource {
   cityId: string
@@ -67,4 +66,3 @@ export function readSolarResource(raw: unknown): SolarResourceStatus {
   }
 }
 
-export const PESHAWAR_SOLAR = readSolarResource(peshawarRaw)

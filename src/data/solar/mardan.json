@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "mardan",
+  "cityName": "Mardan",
+  "latitude": 34.1986,
+  "longitude": 72.0404,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    127.9,
+    119.87,
+    139.98,
+    144.4,
+    144.98,
+    132.96,
+    118.1,
+    122.73,
+    133.68,
+    144.98,
+    132.01,
+    135.71
+  ],
+  "annualKWhPerKWp": 1597.3,
+  "tiltDeg": 35,
+  "azimuthDeg": -4,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=34.1986&lon=72.0404&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

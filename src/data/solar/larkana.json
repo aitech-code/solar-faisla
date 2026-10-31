@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "larkana",
+  "cityName": "Larkana",
+  "latitude": 27.557,
+  "longitude": 68.2264,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    149.97,
+    144.33,
+    157.52,
+    150.31,
+    144.95,
+    131.69,
+    125.93,
+    127.56,
+    135.51,
+    151.77,
+    144.92,
+    146.99
+  ],
+  "annualKWhPerKWp": 1711.5,
+  "tiltDeg": 30,
+  "azimuthDeg": -5,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=27.557&lon=68.2264&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

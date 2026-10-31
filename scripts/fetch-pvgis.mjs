@@ -1,5 +1,6 @@
 /*
   Run on your computer:  npm run fetch:pvgis
+  One or a few cities:   npm run fetch:pvgis -- --only=lahore,karachi
   Downloads monthly solar output for each city in scripts/cities.json from PVGIS
   and saves:
     src/data/solar/<city>.json               (used by the app)
@@ -16,6 +17,9 @@ import { DEFAULT_SETTINGS, buildPvcalcUrl, parsePvcalc, toSql } from './pvgis-li
 const ATTEMPTS = 4
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const fromFile = process.argv.includes('--from-file')
+// --only=lahore,karachi  → fetch just these cities (others are left untouched)
+const onlyArg = process.argv.find((a) => a.startsWith('--only='))
+const only = onlyArg ? new Set(onlyArg.slice(7).split(',').map((s) => s.trim()).filter(Boolean)) : null
 
 async function fetchJson(url) {
   let lastError
@@ -47,7 +51,9 @@ function extractJson(text) {
   return text.slice(start, end + 1)
 }
 
-const cities = JSON.parse(await readFile(new URL('./cities.json', import.meta.url), 'utf8'))
+const allCities = JSON.parse(await readFile(new URL('./cities.json', import.meta.url), 'utf8'))
+const cities = only ? allCities.filter((c) => only.has(c.id)) : allCities
+if (only && cities.length !== only.size) console.log(`Unknown city id in --only. Known: ${allCities.map((c) => c.id).join(', ')}`)
 await mkdir('scripts/pvgis-raw', { recursive: true })
 await mkdir('src/data/solar', { recursive: true })
 await mkdir('supabase/data', { recursive: true })

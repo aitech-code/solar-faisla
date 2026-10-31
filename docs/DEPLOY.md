@@ -57,7 +57,7 @@ How it is set up (Cloudflare Workers, static assets only):
 
 ## Known limits of version 1.0 (pilot)
 
-- Only Peshawar (PESCO) and residential connections are supported.
+- 20 major cities (all DISCOs and K-Electric), residential connections only. The tariff is the same nationwide (S.R.O. 279(I)/2026: Annex-A-1 for XWDISCOs, Annex-C for K-Electric); solar output is per city from PVGIS (city-centre coordinates). Add a city: put it in `scripts/cities.json` and `src/data/cities.ts`, then run `npm run fetch:pvgis -- --only=<id>`.
 - The **export rate** (about Rs 10–11) is from news reports and is marked **not verified** until an official figure is published (use the admin page).
 - The **slab-system change** announced in Oct 2026 is not yet notified. When it is, publish the new tariff from the admin page.
 - Monthly energy model: hour-by-hour use and cloudy days are not modelled.

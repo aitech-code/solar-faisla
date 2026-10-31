@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "sialkot",
+  "cityName": "Sialkot",
+  "latitude": 32.4945,
+  "longitude": 74.5229,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    128.88,
+    126.54,
+    148.3,
+    145.75,
+    142.91,
+    126.79,
+    106.88,
+    111.62,
+    126.24,
+    147.47,
+    136.57,
+    137.4
+  ],
+  "annualKWhPerKWp": 1585.4,
+  "tiltDeg": 34,
+  "azimuthDeg": -5,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=32.4945&lon=74.5229&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

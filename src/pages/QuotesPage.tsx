@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
-import { PESHAWAR_SOLAR } from '../data/solarResource'
+import { solarFor } from '../data/cities'
 import {
   analyzeQuote,
   emptyQuote,
@@ -121,7 +121,7 @@ export function QuotesPage() {
   // What we know about the house, from the calculator (same device).
   const context: QuoteContext = useMemo(() => {
     const form = loadStoredForm()
-    const solar = PESHAWAR_SOLAR.status === 'ok' ? PESHAWAR_SOLAR.data : null
+    const solar = solarFor(form.cityId)
     const evaluation = evaluateForm(form, solar, NEPRA_PROSUMER_2026)
     const load = parseField(form.sanctionedLoadKW)
     return {

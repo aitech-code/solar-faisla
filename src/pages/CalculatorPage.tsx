@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
-import { PESHAWAR_SOLAR } from '../data/solarResource'
+import { CITIES, DISCOS, findCity, solarStatusFor } from '../data/cities'
 import { MONTHS_IN_YEAR } from '../engine/consumption'
 import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
@@ -28,13 +28,15 @@ const inputClass = (error: boolean) =>
   (error ? 'border-red-600 ring-1 ring-red-600' : 'border-slate-300 focus:border-brand-600')
 
 export function CalculatorPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [form, setForm] = useState<CalculatorForm>(loadStoredForm)
   const [demoUsed, setDemoUsed] = useState(false)
 
   useEffect(() => storeForm(form), [form])
 
-  const solar = PESHAWAR_SOLAR.status === 'ok' ? PESHAWAR_SOLAR.data : null
+  const solarStatus = solarStatusFor(form.cityId)
+  const solar = solarStatus.status === 'ok' ? solarStatus.data : null
+  const city = findCity(form.cityId)
   const result = useMemo(() => evaluateForm(form, solar, NEPRA_PROSUMER_2026), [form, solar])
 
   const update = (patch: Partial<CalculatorForm>) => setForm((f) => ({ ...f, ...patch }))
@@ -88,8 +90,25 @@ export function CalculatorPage() {
       <Card title={t('calc_step1')}>
         <div className="grid gap-4 md:grid-cols-3">
           <div>
-            <span className="block font-semibold text-slate-800">{t('calc_city')}</span>
-            <p className="mt-1 rounded-lg bg-slate-50 px-3 py-2 text-slate-800">{t('calc_city_value')}</p>
+            <label htmlFor="f-city" className="block font-semibold text-slate-800">{t('calc_city')}</label>
+            <select
+              id="f-city"
+              value={form.cityId}
+              onChange={(e) => update({ cityId: e.target.value })}
+              aria-describedby="f-city-hint"
+              className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus:border-brand-600"
+            >
+              {[...CITIES]
+                .sort((a, b) => a[language].localeCompare(b[language], language))
+                .map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c[language]}
+                  </option>
+                ))}
+            </select>
+            <p id="f-city-hint" className="mt-1 text-sm text-slate-600">
+              {t('calc_disco', { disco: DISCOS[city.disco][language] })}. {t('calc_city_hint')}
+            </p>
           </div>
           <fieldset>
             <legend className="font-semibold text-slate-800">{t('calc_phase')}</legend>
@@ -193,8 +212,8 @@ export function CalculatorPage() {
           {t('calc_results')}
         </h2>
 
-        {PESHAWAR_SOLAR.status !== 'ok' && (
-          <Notice tone="warn">{t(PESHAWAR_SOLAR.status === 'invalid' ? 'calc_solarInvalid' : 'calc_solarMissing')}</Notice>
+        {solarStatus.status !== 'ok' && (
+          <Notice tone="warn">{t(solarStatus.status === 'invalid' ? 'calc_solarInvalid' : 'calc_solarMissing')}</Notice>
         )}
 
         {hasFieldErrors ? (

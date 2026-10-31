@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "gujrat",
+  "cityName": "Gujrat",
+  "latitude": 32.5731,
+  "longitude": 74.0789,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    129.31,
+    125.15,
+    146.2,
+    145.04,
+    142.45,
+    127.21,
+    109.13,
+    114.37,
+    127.79,
+    146.1,
+    134.99,
+    136.52
+  ],
+  "annualKWhPerKWp": 1584.3,
+  "tiltDeg": 34,
+  "azimuthDeg": -6,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=32.5731&lon=74.0789&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}

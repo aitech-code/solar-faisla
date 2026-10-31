@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useReferenceData } from '../data/referenceContext'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
-import { PESHAWAR_SOLAR } from '../data/solarResource'
+import { CITIES, DISCOS, solarFor } from '../data/cities'
 import type { Slab } from '../data/tariffs'
 import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
@@ -10,7 +10,7 @@ const fmt = (n: number) => new Intl.NumberFormat('en-US', { maximumFractionDigit
 
 /** Transparency page: every rate and rule the app uses, with its source and status. */
 export function RulesPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { tariff, tariffOrigin, exportRate } = useReferenceData()
   const verified = tariff.verification.status === 'verified'
 
@@ -100,17 +100,31 @@ export function RulesPage() {
         </ul>
       </Card>
 
-      <Card title={t('rules_solar_title')}>
-        <p className="text-sm text-slate-700">
-          {PESHAWAR_SOLAR.status === 'ok'
-            ? t('rules_solar_ok', {
-                source: PESHAWAR_SOLAR.data.dataSource,
-                db: PESHAWAR_SOLAR.data.radiationDatabase ?? '—',
-                year: fmt(PESHAWAR_SOLAR.data.annualKWhPerKWp),
-                date: PESHAWAR_SOLAR.data.fetchedAt.slice(0, 10),
-              })
-            : t('calc_solarMissing')}
-        </p>
+      <Card title={t('rules_cities_title')}>
+        <p className="mb-2 text-sm text-slate-700">{t('rules_cities_intro', { date: solarFor('karachi')?.fetchedAt.slice(0, 10) ?? '—' })}</p>
+        <div className="overflow-x-auto" tabIndex={0}>
+          <table className="w-full min-w-[20rem] text-sm">
+            <thead>
+              <tr className="text-slate-600">
+                <th scope="col" className="p-2 text-start">{t('rules_col_city')}</th>
+                <th scope="col" className="p-2 text-start">{t('rules_col_disco')}</th>
+                <th scope="col" className="p-2 text-end">{t('rules_col_yield')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CITIES.map((c) => {
+                const s = solarFor(c.id)
+                return (
+                  <tr key={c.id} className="border-t border-slate-100">
+                    <td className="p-2">{c[language]}</td>
+                    <td className="p-2">{language === 'ur' ? DISCOS[c.disco].ur : c.disco === 'KE' ? 'K-Electric' : c.disco}</td>
+                    <td className="p-2 text-end" dir="ltr">{s ? fmt(s.annualKWhPerKWp) : '—'}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       </Card>
 
       <p className="rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">{t('rules_upcoming')}</p>

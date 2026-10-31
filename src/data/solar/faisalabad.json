@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "cityId": "faisalabad",
+  "cityName": "Faisalabad",
+  "latitude": 31.4504,
+  "longitude": 73.135,
+  "coordinateSource": "Approximate city-centre coordinates (Claude, standard published values), read 2026-10-31; check against Google Maps if you need a specific site",
+  "monthlyKWhPerKWp": [
+    136.31,
+    134.34,
+    151.5,
+    149.48,
+    144.99,
+    128.84,
+    117.44,
+    121.33,
+    128.59,
+    147.92,
+    139.75,
+    142.5
+  ],
+  "annualKWhPerKWp": 1643,
+  "tiltDeg": 33,
+  "azimuthDeg": -6,
+  "systemLossPct": 14,
+  "mountingPlace": "free",
+  "radiationDatabase": "PVGIS-ERA5",
+  "dataSource": "PVGIS 5.3 (European Commission, Joint Research Centre), PVcalc",
+  "sourceUrl": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+  "requestUrl": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=31.4504&lon=73.135&peakpower=1&loss=14&mountingplace=free&optimalangles=1&outputformat=json",
+  "fetchedAt": "2026-10-31T19:30:00.000Z"
+}
