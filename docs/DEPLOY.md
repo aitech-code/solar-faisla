@@ -10,23 +10,17 @@
 
 Every calculation runs on the phone. Offline, the app uses its built-in verified tariff (S.R.O. 279(I)/2026). When it is back online, it picks up any newer tariff the admin has published.
 
-## Step 1: Publish on Cloudflare Pages (free)
+## Step 1: Publish on Cloudflare (free) — done
 
-1. Go to **dash.cloudflare.com** → **Workers & Pages** → **Create**.
-2. Choose **Pages**, not Workers. If you see **"Continue to Pages"**, click it.
-3. Choose **Connect to Git** and select **zeeshan4801/solar-faisla**. If it isn't listed, use **Configure GitHub** to give access.
-4. Enter these build settings:
-   - **Framework preset:** Vite, or None
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-5. **Environment variables** (optional, only once the Phase 7 admin setup is done):
-   - `VITE_SUPABASE_URL` = `https://pcgbqatfmikkwgbdzmsc.supabase.co`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY` = your **publishable** key. Never use the secret key.
+**Live link:** https://solar-faisla.zeeshan4801.workers.dev
 
-   Without these, the app works fully with its built-in tariff. Only the admin page needs them.
-6. Click **Save and Deploy** and wait 1–2 minutes. You get a link such as **https://solar-faisla.pages.dev**.
+How it is set up (Cloudflare Workers, static assets only):
 
-After that, every `git push` updates the live site automatically. Opening a page address directly (for example `/calculator`) works because Cloudflare Pages serves the app for unknown paths.
+- Cloudflare dashboard → **Workers & Pages** → project **solar-faisla**, connected to GitHub **zeeshan4801/solar-faisla**, branch `main`.
+- Build command `npm run build`; deploy command `npx wrangler deploy`.
+- `wrangler.jsonc` (in the repo root) keeps the `workers.dev` link switched on and serves the app for every page address, so refreshing `/calculator` works.
+- Every `git push` to `main` rebuilds and updates the live site in about 1 minute.
+- Optional, after the Phase 7 admin setup: add **Build variables** `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key only, never the secret key). Without them the app works fully with its built-in tariff.
 
 ## Step 2: Install on a phone
 
@@ -45,8 +39,8 @@ After that, every `git push` updates the live site automatically. Opening a page
 
 ## Step 3: Final checks on the live site
 
-- [ ] Home, Calculator, Quotations, Savings, Equipment, Rules, Report all open, in English and in Urdu
-- [ ] Refreshing on `/calculator` works (no 404)
+- [x] Home, Calculator, Quotations, Savings, Equipment, Rules, Report all open, in English and in Urdu (checked on the live site, 31 Oct 2026)
+- [x] Opening `/calculator`, `/report` etc. directly works (no 404); manifest, icons and offline worker served
 - [ ] Install from Chrome on Android; the icon looks right
 - [ ] Airplane mode: the app still opens and calculates
 - [ ] Report → Print / Save as PDF gives a correct PDF, in both languages

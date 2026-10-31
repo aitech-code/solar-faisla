@@ -13,6 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { QuotesPage } from './pages/QuotesPage'
 import { ReportPage } from './pages/ReportPage'
 import { RulesPage } from './pages/RulesPage'
+import { SitePage } from './pages/SitePage'
 
 // Admin (with the full Supabase library) is downloaded only when someone opens /admin.
 const AdminPage = lazy(() => import('./admin/AdminPage'))
@@ -52,6 +53,8 @@ export default function App() {
                     <EquipmentPage />
                   ) : section.id === 'rules' ? (
                     <RulesPage />
+                  ) : section.id === 'site' ? (
+                    <SitePage />
                   ) : section.id === 'report' ? (
                     <ReportPage />
                   ) : (

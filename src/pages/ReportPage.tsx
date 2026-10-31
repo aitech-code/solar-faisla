@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useReferenceData } from '../data/referenceContext'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
@@ -8,6 +8,8 @@ import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
 import { findingText } from '../lib/findingText'
 import { todayIso } from '../lib/referenceData'
+import { formatLatLng, googleMapsUrl, isolateLtr, loadSite } from '../lib/siteDetails'
+import { listSitePhotos, photoTimeLabel, type SitePhoto } from '../lib/sitePhotos'
 import { buildSavings, loadHouse, loadStoredFinanceForm, loadStoredQuotes } from '../lib/savingsModel'
 
 const fmt = (n: number, d = 0) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d }).format(n)
@@ -26,6 +28,16 @@ export function ReportPage() {
   const quotes = useMemo(() => loadStoredQuotes(), [])
   const financeForm = useMemo(() => loadStoredFinanceForm(), [])
   const today = todayIso()
+  const site = useMemo(() => loadSite(), [])
+  const [photos, setPhotos] = useState<SitePhoto[]>([])
+  useEffect(() => {
+    let alive = true
+    listSitePhotos().then((p) => alive && setPhotos(p))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const showSite = site.customerName.trim() !== '' || site.location !== null || photos.length > 0
 
   const savings = buildSavings({
     house,
@@ -84,6 +96,40 @@ export function ReportPage() {
         </div>
         <img src="/logo.svg" alt="" width={48} height={48} className="rounded-lg" />
       </header>
+
+      {/* Site and customer (only when entered on the Site page) */}
+      {showSite ? (
+        <section aria-label={t('rep_site')} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-brand-100 print:rounded-none print:p-0 print:shadow-none print:ring-0">
+          <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
+            {site.customerName.trim() && (
+              <div>
+                <dt className="text-xs text-slate-600">{t('rep_customer')}</dt>
+                <dd className="font-semibold">{site.customerName}</dd>
+              </div>
+            )}
+            {site.customerId.trim() && (
+              <div>
+                <dt className="text-xs text-slate-600">{t('rep_customerId')}</dt>
+                <dd className="font-semibold" dir="ltr">{site.customerId}</dd>
+              </div>
+            )}
+            {site.location && (
+              <div>
+                <dt className="text-xs text-slate-600">{t('rep_location')}</dt>
+                <dd className="font-semibold">
+                  <a href={googleMapsUrl(site.location.lat, site.location.lng)} target="_blank" rel="noopener noreferrer" className="text-brand-800 underline" dir="ltr">
+                    {formatLatLng(site.location.lat, site.location.lng)}
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      ) : (
+        <p className="text-sm print:hidden">
+          <Link to="/site" className="font-semibold text-brand-700 underline">{t('card_site_desc')}</Link>
+        </p>
+      )}
 
       {/* 1. Use */}
       <Block n={1} title={t('calc_useHeading')}>
@@ -235,8 +281,19 @@ export function ReportPage() {
         )}
       </Block>
 
-      {/* 5. Sources and assumptions */}
-      <Block n={5} title={t('rep_sources')}>
+      {/* 5. Site photos (stamped with time and location) */}
+      {photos.length > 0 && (
+        <Block n={5} title={t('rep_photos')}>
+          <ul className="grid grid-cols-2 gap-3 print:gap-2">
+            {photos.map((p) => (
+              <ReportPhoto key={p.id} photo={p} />
+            ))}
+          </ul>
+        </Block>
+      )}
+
+      {/* 6. Sources and assumptions */}
+      <Block n={photos.length > 0 ? 6 : 5} title={t('rep_sources')}>
         <ul className="list-disc space-y-1 ps-5 text-xs text-slate-800">
           <li>
             {t('rep_src_tariff', {
@@ -272,6 +329,19 @@ export function ReportPage() {
         </p>
       </Block>
     </div>
+  )
+}
+
+function ReportPhoto({ photo }: { photo: SitePhoto }) {
+  const { t } = useLanguage()
+  const url = useMemo(() => URL.createObjectURL(photo.blob), [photo.blob])
+  useEffect(() => () => URL.revokeObjectURL(url), [url])
+  const time = isolateLtr(photoTimeLabel(photo))
+  return (
+    <li className="break-inside-avoid">
+      <img src={url} alt={t(photo.timeSource === 'camera' ? 'site_time_camera' : 'site_time_file', { time })} className="block w-full rounded-lg print:rounded-none" />
+      <p className="mt-1 text-xs text-slate-700">{t(photo.timeSource === 'camera' ? 'site_time_camera' : 'site_time_file', { time })}</p>
+    </li>
   )
 }
 
