@@ -69,6 +69,21 @@ export function detectPlatform(userAgent: string, maxTouchPoints = 0): InstallPl
   return 'desktop'
 }
 
+/**
+ * Samsung Internet packages installed web apps itself, and on recent Android
+ * Google Play Protect blocks that package ("Unsafe app blocked … built for an
+ * older version of Android"). Chrome's packages are not affected.
+ */
+export function isSamsungInternet(userAgent: string): boolean {
+  return /SamsungBrowser/i.test(userAgent)
+}
+
+/** Opens the current page in Chrome on Android (intent link). */
+export function openInChromeUrl(url: string): string {
+  const u = new URL(url)
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`
+}
+
 /** WhatsApp share link with a ready-made message. */
 export function whatsappShareUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`
