@@ -5,6 +5,7 @@ import { ROUTES } from './navigation'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { FinancePage } from './pages/FinancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { QuotesPage } from './pages/QuotesPage'
 
@@ -28,6 +29,8 @@ export default function App() {
                     <CalculatorPage />
                   ) : section.id === 'quotes' ? (
                     <QuotesPage />
+                  ) : section.id === 'finance' ? (
+                    <FinancePage />
                   ) : (
                     <ComingSoonPage section={section} />
                   )
