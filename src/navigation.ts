@@ -15,7 +15,7 @@ export interface Section {
 }
 
 /** Highest phase delivered so far: sections up to this phase are usable. */
-export const CURRENT_PHASE = 10
+export const CURRENT_PHASE = 11
 
 export const SECTIONS: Section[] = [
   { id: 'calculator', path: '/calculator', navKey: 'nav_calculator', titleKey: 'card_calculator_title', descKey: 'card_calculator_desc', icon: '☀', phase: 4, inBottomBar: true },
@@ -26,6 +26,7 @@ export const SECTIONS: Section[] = [
   { id: 'finance', path: '/finance', navKey: 'nav_finance', titleKey: 'card_finance_title', descKey: 'card_finance_desc', icon: '₨', phase: 6, inBottomBar: true },
   { id: 'equipment', path: '/equipment', navKey: 'nav_equipment', titleKey: 'card_equipment_title', descKey: 'card_equipment_desc', icon: '🔌', phase: 7, inBottomBar: false },
   { id: 'rules', path: '/rules', navKey: 'nav_rules', titleKey: 'nav_rules', descKey: 'rulesNotice', icon: '📜', phase: 7, inBottomBar: false },
+  { id: 'feedback', path: '/feedback', navKey: 'nav_feedback', titleKey: 'card_feedback_title', descKey: 'card_feedback_desc', icon: '✉', phase: 11, inBottomBar: false },
   { id: 'report', path: '/report', navKey: 'nav_report', titleKey: 'card_report_title', descKey: 'card_report_desc', icon: '📄', phase: 8, inBottomBar: true },
 ]
 

@@ -60,7 +60,12 @@ export function Layout() {
         <div className="mx-auto max-w-5xl space-y-1">
           <p>{t('disclaimer')}</p>
           <p>{t('independence')}</p>
-          <p className="text-slate-500">{t('versionNote')}</p>
+          <p className="text-slate-500">
+            {t('versionNote')} ·{' '}
+            <Link to="/feedback" className="font-semibold text-brand-700 underline">
+              {t('card_feedback_title')}
+            </Link>
+          </p>
         </div>
       </footer>
 

@@ -8,6 +8,7 @@ import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { EquipmentPage } from './pages/EquipmentPage'
+import { FeedbackPage } from './pages/FeedbackPage'
 import { FinancePage } from './pages/FinancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { QuotesPage } from './pages/QuotesPage'
@@ -53,6 +54,8 @@ export default function App() {
                     <EquipmentPage />
                   ) : section.id === 'rules' ? (
                     <RulesPage />
+                  ) : section.id === 'feedback' ? (
+                    <FeedbackPage />
                   ) : section.id === 'site' ? (
                     <SitePage />
                   ) : section.id === 'report' ? (
