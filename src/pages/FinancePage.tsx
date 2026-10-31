@@ -344,8 +344,8 @@ function MonthlyDetail({ row }: { row: ScenarioRow }) {
               <th scope="col" className="p-1 text-end">{t('calc_chartGen')}</th>
               <th scope="col" className="p-1 text-end">{t('fin_import')}</th>
               <th scope="col" className="p-1 text-end">{t(row.exportsPaid ? 'fin_export' : 'fin_wasted')}</th>
-              <th scope="col" className="p-1 text-end">{t('fin_col_billNow')}</th>
-              <th scope="col" className="p-1 text-end">{t('fin_col_billSolar')}</th>
+              <th scope="col" className="p-1 text-end">{t('fin_col_monthNow')}</th>
+              <th scope="col" className="p-1 text-end">{t('fin_col_monthSolar')}</th>
             </tr>
           </thead>
           <tbody>

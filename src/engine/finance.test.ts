@@ -136,6 +136,18 @@ describe('runScenario — hand-checked', () => {
     expect(runScenario(load, { ...netBilling, costRs: null }, settings, T).paybackYears).toBeNull()
     expect(runScenario(load, { ...netBilling, costRs: 1e9 }, settings, T).paybackYears).toBeNull()
   })
+  it('time-of-use: units bought with solar are charged as peak first (peak is in the evening)', () => {
+    // 6 kW → ToU. Use 600/month, 20% peak = 120 peak units. Flat yield 100, 2 kWp → 200 solar, 300 day load
+    // → self-use 200, import 400 → peak 120 at 46.85 + 280 at 34.53 = 5,622 + 9,668.4; fixed 675 × 3 = 2,025.
+    const tou = { ...settings, billing: { ...unprotected3kW, sanctionedLoadKW: 6 } }
+    const r = runScenario(Array(12).fill(600), { ...netBilling, regime: 'no_export' }, tou, T)
+    expect(r.months[0].import).toBe(400)
+    expect(r.months[0].importBill).toBe(17315) // 5,622 + 9,668.4 + 2,025 = 17,315.4
+  })
+  it('peakUnits never exceeds the units billed', () => {
+    const b = baseMonthlyBill(50, { ...unprotected3kW, sanctionedLoadKW: 6, peakUnits: 120 }, T)
+    expect(b.energyRs).toBe(2342.5) // 50 × 46.85
+  })
   it('zero-size system saves nothing', () => {
     expect(runScenario(load, { ...netBilling, systemKWp: 0 }, settings, T).year1Savings).toBe(0)
   })

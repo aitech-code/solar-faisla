@@ -82,7 +82,11 @@ function yearMonths(
 
   return balance.map((b, i) => {
     const without = baseMonthlyBill(load[i], s.billing, tariff).totalRs * s.calibrationFactor * price
-    const imp = baseMonthlyBill(b.import, s.billing, tariff)
+    // Peak hours are in the evening, when panels produce nothing: the peak units are
+    // still bought from PESCO (unless the battery covers them). So the units bought
+    // are peak first: peak = min(units bought, this month's peak use).
+    const peakUse = load[i] * s.billing.peakShare
+    const imp = baseMonthlyBill(b.import, { ...s.billing, peakUnits: Math.min(b.import, peakUse) }, tariff)
     const importBill = imp.totalRs * s.calibrationFactor * price
     const exportCredit = scenario.regime === 'net_billing' ? b.export * s.exportRatePerKWh * price : 0
     return {

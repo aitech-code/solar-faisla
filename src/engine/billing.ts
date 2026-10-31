@@ -25,6 +25,8 @@ export interface BillingOptions {
   phase: ConnectionPhase
   /** Share of units used in peak hours (only for time-of-use), 0..1. */
   peakShare: number
+  /** Time-of-use only: exact peak units, overriding peakShare (used for units bought with solar). */
+  peakUnits?: number
 }
 
 export interface BaseBill {
@@ -54,7 +56,8 @@ export function baseMonthlyBill(unitsIn: number, opts: BillingOptions, tariff: R
   }
 
   if (load >= tariff.touFromSanctionedKW) {
-    const energy = units * (opts.peakShare * tariff.tou.peak + (1 - opts.peakShare) * tariff.tou.offPeak)
+    const peak = opts.peakUnits !== undefined ? Math.min(Math.max(opts.peakUnits, 0), units) : units * opts.peakShare
+    const energy = peak * tariff.tou.peak + (units - peak) * tariff.tou.offPeak
     return done(energy, tariff.tou.fixedPerKW * tariff.tou.fixedLoadShare * load, 'tou')
   }
 
