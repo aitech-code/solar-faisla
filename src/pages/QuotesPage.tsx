@@ -18,6 +18,7 @@ import {
 import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
 import { evaluateForm, loadStoredForm, parseField } from '../lib/calculatorForm'
+import { findingText } from '../lib/findingText'
 
 // FICTIONAL example quotes, for trying the page. Clearly labelled in the UI.
 function demoQuotes(): Quote[] {
@@ -415,7 +416,7 @@ function Comparison({ quotes, analyses }: { quotes: Quote[]; analyses: QuoteAnal
       <h2 id="compare-heading" className="mb-3 text-lg font-bold text-slate-900">
         {t('q_compare')}
       </h2>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table className="w-full min-w-[20rem] text-sm">
           <thead>
             <tr>
@@ -452,14 +453,7 @@ function Comparison({ quotes, analyses }: { quotes: Quote[]; analyses: QuoteAnal
 
 function Findings({ label, findings }: { label: string; findings: Finding[] }) {
   const { t } = useLanguage()
-  const message = (f: Finding) => {
-    const params: Record<string, string | number> = { ...f.params }
-    if (typeof params.part === 'string') params.part = t(`qpart_${params.part}` as TranslationKey)
-    for (const k of ['total', 'sum', 'diff', 'rate', 'expected', 'amount'] as const) {
-      if (typeof params[k] === 'number') params[k] = fmt(params[k] as number)
-    }
-    return t(`qf_${f.code}` as TranslationKey, params)
-  }
+  const message = (f: Finding) => findingText(f, t)
   return (
     <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-brand-100">
       <h2 className="mb-3 text-lg font-bold text-slate-900">{t('q_findingsFor', { label })}</h2>

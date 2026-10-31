@@ -1,0 +1,19 @@
+{
+  "name": "Solar Faisla – Solar planning & quotation comparison",
+  "short_name": "Solar Faisla",
+  "description": "Independent solar planning for Pakistan: system size, quotation checks, savings and payback under the 2026 net-billing rules. Preliminary estimates only.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6faf8",
+  "theme_color": "#047857",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["utilities", "finance", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

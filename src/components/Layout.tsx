@@ -15,12 +15,12 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2"
+        className="sr-only print:hidden focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2"
       >
         {t('skipToContent')}
       </a>
 
-      <header className="sticky top-0 z-40 bg-brand-700 text-white shadow-sm">
+      <header className="sticky top-0 z-40 bg-brand-700 text-white shadow-sm print:hidden">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="flex items-center gap-2">
             <img src="/logo.svg" alt="" width={36} height={36} className="rounded-lg" />
@@ -47,11 +47,11 @@ export function Layout() {
         </nav>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-28 md:pb-10">
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-28 md:pb-10 print:max-w-none print:p-0">
         <Outlet />
       </main>
 
-      <footer className="border-t border-brand-100 bg-white px-4 pt-4 pb-24 text-center text-xs text-slate-600 md:pb-4">
+      <footer className="border-t border-brand-100 bg-white print:hidden px-4 pt-4 pb-24 text-center text-xs text-slate-600 md:pb-4">
         <div className="mx-auto max-w-5xl space-y-1">
           <p>{t('disclaimer')}</p>
           <p>{t('independence')}</p>
@@ -62,7 +62,7 @@ export function Layout() {
       {/* Mobile bottom bar: the most-used sections, thumb-reachable */}
       <nav
         aria-label={t('mainNavLabel')}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 bg-white md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 bg-white md:hidden print:hidden"
       >
         <ul className="grid grid-cols-5">
           {[{ id: 'home', path: '/', navKey: 'nav_dashboard' as const, icon: '⌂' }, ...bottomItems].map((item) => (

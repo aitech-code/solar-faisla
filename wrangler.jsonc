@@ -1,0 +1,12 @@
+{
+  // Cloudflare settings for Solar Faisla (a static app: no server code).
+  "name": "solar-faisla",
+  "compatibility_date": "2025-09-01",
+  // Keep the free solar-faisla.zeeshan4801.workers.dev address switched on.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    // Opening /calculator, /report etc. directly serves the app instead of a 404.
+    "not_found_handling": "single-page-application"
+  }
+}

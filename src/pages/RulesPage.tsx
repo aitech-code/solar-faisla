@@ -44,7 +44,7 @@ export function RulesPage() {
           {tariff.source.location && <span className="block text-xs">{tariff.source.location}</span>}
           <span className="block text-xs">{t(tariffOrigin === 'database' ? 'rules_origin_db' : 'rules_origin_builtin')}</span>
         </p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0}>
           <table className="w-full min-w-[22rem] text-sm">
             <thead>
               <tr className="text-slate-600">

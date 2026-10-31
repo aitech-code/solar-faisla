@@ -42,3 +42,19 @@ html[lang="ur"] body {
   outline: 3px solid var(--color-sun-400);
   outline-offset: 2px;
 }
+
+/* Printed report (Phase 8): A4, white background, keep colours of headings. */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+@media print {
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html[lang="ur"] body {
+    line-height: 1.8;
+  }
+}

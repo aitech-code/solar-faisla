@@ -15,7 +15,7 @@ export interface Section {
 }
 
 /** Highest phase delivered so far: sections up to this phase are usable. */
-export const CURRENT_PHASE = 7
+export const CURRENT_PHASE = 9
 
 export const SECTIONS: Section[] = [
   { id: 'calculator', path: '/calculator', navKey: 'nav_calculator', titleKey: 'card_calculator_title', descKey: 'card_calculator_desc', icon: '☀', phase: 4, inBottomBar: true },

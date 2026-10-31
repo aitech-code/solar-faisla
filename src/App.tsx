@@ -11,6 +11,7 @@ import { EquipmentPage } from './pages/EquipmentPage'
 import { FinancePage } from './pages/FinancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { QuotesPage } from './pages/QuotesPage'
+import { ReportPage } from './pages/ReportPage'
 import { RulesPage } from './pages/RulesPage'
 
 // Admin (with the full Supabase library) is downloaded only when someone opens /admin.
@@ -51,6 +52,8 @@ export default function App() {
                     <EquipmentPage />
                   ) : section.id === 'rules' ? (
                     <RulesPage />
+                  ) : section.id === 'report' ? (
+                    <ReportPage />
                   ) : (
                     <ComingSoonPage section={section} />
                   )

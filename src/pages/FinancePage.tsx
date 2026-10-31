@@ -1,60 +1,20 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { NEPRA_PROSUMER_2026 } from '../data/regulations'
-import { PESHAWAR_SOLAR } from '../data/solarResource'
 import { useReferenceData } from '../data/referenceContext'
 import type { ResidentialCategory } from '../data/tariffs'
-import { runScenario, type ScenarioResult } from '../engine/finance'
-import { QUOTES_STORAGE_KEY, restoreQuotes, summarizeQuote } from '../engine/quotes'
 import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
-import { evaluateForm, loadStoredForm, parseField } from '../lib/calculatorForm'
-import {
-  DEFAULT_FINANCE_FORM,
-  exportRegimeFor,
-  FINANCE_RANGES,
-  FINANCE_STORAGE_KEY,
-  parseFinanceForm,
-  restoreFinanceForm,
-  type FinanceField,
-  type FinanceForm,
-} from '../lib/financeForm'
+import { FINANCE_RANGES, FINANCE_STORAGE_KEY, type FinanceField, type FinanceForm } from '../lib/financeForm'
+import { buildSavings, loadHouse, loadStoredFinanceForm, loadStoredQuotes, type ScenarioRow } from '../lib/savingsModel'
 
 const fmt = (n: number, d = 0) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d }).format(n)
 const monthKey = (i: number) => `month_${i}` as TranslationKey
-
-function loadFinance(): FinanceForm {
-  try {
-    return restoreFinanceForm(window.localStorage.getItem(FINANCE_STORAGE_KEY))
-  } catch {
-    return DEFAULT_FINANCE_FORM
-  }
-}
-function loadQuotes() {
-  try {
-    return restoreQuotes(window.localStorage.getItem(QUOTES_STORAGE_KEY))
-  } catch {
-    return []
-  }
-}
-
-interface ScenarioRow {
-  key: string
-  label: string
-  kWp: number
-  batteryKWh: number
-  cost: number | null
-  /** Larger than the sanctioned load: net billing not allowed (reg 3(2)), so no export assumed. */
-  overLoad: boolean
-  exportsPaid: boolean
-  result: ScenarioResult
-}
 
 export function FinancePage() {
   const { t } = useLanguage()
   const reference = useReferenceData()
   const TARIFF = reference.tariff
-  const [form, setForm] = useState<FinanceForm>(loadFinance)
+  const [form, setForm] = useState<FinanceForm>(loadStoredFinanceForm)
   const [selectedKey, setSelectedKey] = useState<string>('calc')
   useEffect(() => {
     try {
@@ -66,74 +26,16 @@ export function FinancePage() {
   const update = (patch: Partial<FinanceForm>) => setForm((f) => ({ ...f, ...patch }))
 
   // Inputs from the calculator and quotations pages (same device).
-  const house = useMemo(() => {
-    const calc = loadStoredForm()
-    const solar = PESHAWAR_SOLAR.status === 'ok' ? PESHAWAR_SOLAR.data : null
-    const ev = evaluateForm(calc, solar, NEPRA_PROSUMER_2026)
-    const load = parseField(calc.sanctionedLoadKW)
-    const shading = parseField(calc.shadingPct)
-    return {
-      solar,
-      consumption: ev.consumption.ok ? ev.consumption.value : null,
-      sizing: ev.sizing,
-      sanctionedLoadKW: load.kind === 'number' && load.value > 0 ? load.value : null,
-      phase: calc.phase === 'unknown' ? null : calc.phase,
-      shadingPct: shading.kind === 'number' ? shading.value : 0,
-    }
-  }, [])
-  const quotes = useMemo(() => loadQuotes(), [])
-
-  const billingBase = house.sanctionedLoadKW ? { sanctionedLoadKW: house.sanctionedLoadKW, phase: house.phase ?? ('single' as const) } : null
-  const parsed = parseFinanceForm(form, billingBase, TARIFF, reference.exportRate.rate)
-  const regime = exportRegimeFor(house.phase, NEPRA_PROSUMER_2026.eligiblePhases)
-  const missing: TranslationKey[] = []
-  if (!house.consumption) missing.push('fin_need_units')
-  if (!house.sanctionedLoadKW) missing.push('fin_need_load')
-  if (!house.solar) missing.push('fin_need_solar')
-  const hasErrors = Object.keys(parsed.errors).length > 0
-
-  // Cheap to compute (a few scenarios × 20 years × 12 months), so no caching is needed.
-  const rows: ScenarioRow[] = (() => {
-    if (missing.length > 0 || hasErrors || !house.consumption || !house.solar || !billingBase) return []
-    const v = parsed.values
-    const settings = {
-      billing: { ...billingBase, category: form.category, peakShare: v.peakPct / 100 },
-      calibrationFactor: parsed.calibration.status === 'ok' ? parsed.calibration.factor : 1,
-      exportRatePerKWh: v.exportRate,
-      balance: { daytimeShare: v.daytimePct / 100, batteryEfficiency: v.batteryEfficiencyPct / 100 },
-      monthlyYield: house.solar.monthlyKWhPerKWp,
-      extraShadingLossPct: house.shadingPct,
-      years: v.years,
-      degradationPct: v.degradationPct,
-      priceIncreasePct: v.priceIncreasePct,
-    }
-    const out: ScenarioRow[] = []
-    const maxForNetBilling = billingBase.sanctionedLoadKW * NEPRA_PROSUMER_2026.maxSystemVsSanctionedLoad
-    const add = (key: string, label: string, kWp: number, batteryKWh: number, cost: number | null) => {
-      const overLoad = regime === 'net_billing' && kWp > maxForNetBilling
-      out.push({
-        key,
-        label,
-        kWp,
-        batteryKWh,
-        cost,
-        overLoad,
-        exportsPaid: regime === 'net_billing' && !overLoad,
-        result: runScenario(
-          house.consumption!.monthlyKWh,
-          { systemKWp: kWp, batteryUsableKWh: (batteryKWh * v.batteryUsablePct) / 100, costRs: cost, regime: overLoad ? 'no_export' : regime },
-          settings,
-          TARIFF,
-        ),
-      })
-    }
-    if (house.sizing && house.sizing.systemKWp > 0) add('calc', t('fin_sc_calc'), house.sizing.systemKWp, 0, parsed.suggestedSystemCost)
-    quotes.forEach((q, i) => {
-      const s = summarizeQuote(q)
-      if (s.panelKWp && s.panelKWp > 0) add(q.id, q.label.trim() || t('q_defaultLabel', { n: i + 1 }), s.panelKWp, s.batteryKWh ?? 0, s.grandTotal)
-    })
-    return out
-  })()
+  const house = useMemo(() => loadHouse(), [])
+  const quotes = useMemo(() => loadStoredQuotes(), [])
+  const { parsed, regime, missing, hasErrors, rows } = buildSavings({
+    house,
+    quotes,
+    form,
+    tariff: TARIFF,
+    exportRate: reference.exportRate.rate,
+    labels: { calc: t('fin_sc_calc'), quote: (n) => t('q_defaultLabel', { n }) },
+  })
 
   const selected = rows.find((r) => r.key === selectedKey) ?? rows[0] ?? null
 
@@ -280,7 +182,7 @@ export function FinancePage() {
           </h2>
           {parsed.calibration.status !== 'ok' && <Notice tone="info">{t('fin_beforeTaxes')}</Notice>}
 
-          <div className="overflow-x-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-brand-100">
+          <div className="overflow-x-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-brand-100" tabIndex={0}>
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr className="text-slate-600">
@@ -354,7 +256,7 @@ function MonthlyDetail({ row }: { row: ScenarioRow }) {
       </dl>
       <p className="mb-3 text-sm text-slate-700">{t('fin_worstMonth_note', { month: t(monthKey(worst)), bill: fmt(r.months[worst].billWith) })}</p>
       {exceeded && <Notice tone="warn">{t('fin_exceeded')}</Notice>}
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0}>
         <table className="w-full min-w-[34rem] text-sm">
           <thead>
             <tr className="text-slate-600">
