@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { InstallCard } from '../components/InstallCard'
 import { useLanguage } from '../i18n/useLanguage'
 import { CURRENT_PHASE, SECTIONS } from '../navigation'
 
@@ -20,6 +21,8 @@ export function DashboardPage() {
           {t('startButton')}
         </Link>
       </section>
+
+      <InstallCard />
 
       {/* Regulation notice */}
       <p role="note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">

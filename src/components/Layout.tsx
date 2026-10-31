@@ -1,10 +1,11 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useLanguage } from '../i18n/useLanguage'
 import { ROUTES } from '../navigation'
+import { DownloadAppButton } from './DownloadAppButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  'rounded-md px-3 py-2 text-sm font-semibold ' + (isActive ? 'bg-white/15 text-white' : 'text-brand-50 hover:bg-white/10')
+  'rounded-md px-3 py-2 text-sm font-semibold ' + (isActive ? 'bg-brand-900 text-white' : 'text-brand-50 hover:bg-brand-800')
 
 /** Header + desktop navigation + content + footer + mobile bottom bar. */
 export function Layout() {
@@ -21,12 +22,16 @@ export function Layout() {
       </a>
 
       <header className="sticky top-0 z-40 bg-brand-700 text-white shadow-sm print:hidden">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2">
-            <img src="/logo.svg" alt="" width={36} height={36} className="rounded-lg" />
-            <span className="text-lg font-bold leading-tight">{t('appName')}</span>
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+          <Link to="/" className="flex min-w-0 items-center gap-2">
+            <img src="/logo.svg" alt="" width={36} height={36} className="shrink-0 rounded-lg" />
+            <span className="hidden text-lg font-bold leading-tight min-[400px]:inline">{t('appName')}</span>
+            <span className="sr-only min-[400px]:hidden">{t('appName')}</span>
           </Link>
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <DownloadAppButton />
+            <LanguageSwitcher />
+          </div>
         </div>
         {/* Desktop / tablet navigation */}
         <nav aria-label={t('mainNavLabel')} className="hidden border-t border-white/10 md:block">
