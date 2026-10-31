@@ -4,7 +4,7 @@
 */
 import type { ResidentialCategory, ResidentialTariff } from '../data/tariffs'
 import { EXPORT_RATE_INFO } from '../data/tariffs'
-import { calibrationFactor, type BillingOptions } from '../engine/billing'
+import { baseMonthlyBill, calibrationFactor, CALIBRATION_LIMITS, type BillingOptions } from '../engine/billing'
 import type { ConnectionPhase } from '../data/regulations'
 import { parseField } from './calculatorForm'
 
@@ -54,7 +54,10 @@ export type FinanceField = keyof typeof FINANCE_RANGES
 export interface FinanceParsed {
   values: Record<FinanceField, number>
   errors: Partial<Record<FinanceField | 'calibration' | 'suggestedSystemCost', true>>
-  calibration: { status: 'none' } | { status: 'ok'; factor: number } | { status: 'invalid' }
+  calibration:
+    | { status: 'none' }
+    | { status: 'ok'; factor: number }
+    | { status: 'invalid'; expectedRange: [number, number] | null }
   suggestedSystemCost: number | null
 }
 
@@ -81,15 +84,14 @@ export function parseFinanceForm(
   const b = parseField(f.calBill)
   if (u.kind !== 'empty' || b.kind !== 'empty') {
     if (u.kind === 'number' && b.kind === 'number' && billingBase) {
-      const c = calibrationFactor(
-        u.value,
-        b.value,
-        { ...billingBase, category: f.category, peakShare: values.peakPct / 100 },
-        tariff,
-      )
-      calibration = c.ok ? { status: 'ok', factor: c.factor } : { status: 'invalid' }
+      const opts = { ...billingBase, category: f.category, peakShare: values.peakPct / 100 }
+      const c = calibrationFactor(u.value, b.value, opts, tariff)
+      const base = baseMonthlyBill(u.value, opts, tariff).totalRs
+      calibration = c.ok
+        ? { status: 'ok', factor: c.factor }
+        : { status: 'invalid', expectedRange: base > 0 ? [Math.round(base * CALIBRATION_LIMITS.min), Math.round(base * CALIBRATION_LIMITS.max)] : null }
     } else {
-      calibration = { status: 'invalid' }
+      calibration = { status: 'invalid', expectedRange: null }
     }
     if (calibration.status === 'invalid') errors.calibration = true
   }

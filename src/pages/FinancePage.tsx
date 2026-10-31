@@ -134,9 +134,19 @@ export function FinancePage() {
 
   const selected = rows.find((r) => r.key === selectedKey) ?? rows[0] ?? null
 
+  const calibrationMessage = () => {
+    const c = parsed.calibration
+    const range = c.status === 'invalid' ? c.expectedRange : null
+    return range
+      ? t('fin_cal_invalid', { min: `Rs ${fmt(range[0])}`, max: `Rs ${fmt(range[1])}` })
+      : t('fin_cal_incomplete')
+  }
+
   const field = (key: FinanceField | 'calUnits' | 'calBill' | 'suggestedSystemCost', labelKey: TranslationKey, hintKey?: TranslationKey) => {
     const id = `fin-${key}`
+    // The calibration error is shown once, under the amount field.
     const bad = key === 'calUnits' || key === 'calBill' ? parsed.errors.calibration === true : parsed.errors[key] === true
+    const showMessage = bad && key !== 'calUnits'
     const range = key in FINANCE_RANGES ? FINANCE_RANGES[key as FinanceField] : null
     return (
       <div>
@@ -154,14 +164,14 @@ export function FinancePage() {
           aria-describedby={hintKey || bad ? `${id}-hint` : undefined}
           className={'mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-base ' + (bad ? 'border-red-600 ring-1 ring-red-600' : 'border-slate-300')}
         />
-        {(hintKey || bad) && (
-          <p id={`${id}-hint`} className={'mt-1 text-xs ' + (bad ? 'font-semibold text-red-700' : 'text-slate-600')}>
-            {bad
+        {(hintKey || showMessage) && (
+          <p id={`${id}-hint`} className={'mt-1 text-xs ' + (showMessage ? 'font-semibold text-red-700' : 'text-slate-600')}>
+            {showMessage
               ? range
                 ? t('calc_fieldError', { min: range.min, max: range.max })
                 : key === 'suggestedSystemCost'
                   ? t('q_fieldBad')
-                  : t('fin_cal_invalid')
+                  : calibrationMessage()
               : hintKey
                 ? t(hintKey)
                 : null}
@@ -216,7 +226,9 @@ export function FinancePage() {
         <p className="mt-2 text-sm text-slate-700">
           {parsed.calibration.status === 'ok'
             ? t('fin_cal_ok', { factor: fmt(parsed.calibration.factor, 2) })
-            : t('fin_cal_none')}
+            : parsed.calibration.status === 'invalid'
+              ? t('fin_cal_notUsed')
+              : t('fin_cal_none')}
         </p>
       </Card>
 
