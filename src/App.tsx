@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { ReferenceDataProvider } from './data/ReferenceDataProvider'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { ROUTES } from './navigation'
+import { AssistantPage } from './pages/AssistantPage'
 import { CalculatorPage } from './pages/CalculatorPage'
 import { ComingSoonPage } from './pages/ComingSoonPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -54,6 +55,8 @@ export default function App() {
                     <EquipmentPage />
                   ) : section.id === 'rules' ? (
                     <RulesPage />
+                  ) : section.id === 'assistant' ? (
+                    <AssistantPage />
                   ) : section.id === 'feedback' ? (
                     <FeedbackPage />
                   ) : section.id === 'site' ? (

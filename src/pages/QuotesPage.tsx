@@ -1,3 +1,4 @@
+import { QuoteReader } from '../components/QuoteReader'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
@@ -253,6 +254,16 @@ export function QuotesPage() {
         </button>
       </div>
       <p className="text-xs text-slate-500">{t('q_max', { max: MAX_QUOTES })}</p>
+      <QuoteReader
+        canAdd={quotes.length < MAX_QUOTES}
+        max={MAX_QUOTES}
+        nextNumber={quotes.length + 1}
+        onAdd={(q) => {
+          setQuotes((all) => (all.length >= MAX_QUOTES ? all : [...all, q]))
+          setSelectedId(q.id)
+          setDemoShown(false)
+        }}
+      />
       {demoShown && (
         <p role="status" className="rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
           {t('q_demo_note')}

@@ -15,10 +15,11 @@ export interface Section {
 }
 
 /** Highest phase delivered so far: sections up to this phase are usable. */
-export const CURRENT_PHASE = 11
+export const CURRENT_PHASE = 12
 
 export const SECTIONS: Section[] = [
   { id: 'calculator', path: '/calculator', navKey: 'nav_calculator', titleKey: 'card_calculator_title', descKey: 'card_calculator_desc', icon: '☀', phase: 4, inBottomBar: true },
+  { id: 'assistant', path: '/assistant', navKey: 'nav_assistant', titleKey: 'card_assistant_title', descKey: 'card_assistant_desc', icon: '✨', phase: 12, inBottomBar: true },
   { id: 'bills', path: '/calculator', navKey: 'nav_bills', titleKey: 'card_bills_title', descKey: 'card_bills_desc', icon: '🧾', phase: 4, inBottomBar: false },
   { id: 'consumption', path: '/calculator', navKey: 'nav_bills', titleKey: 'card_consumption_title', descKey: 'card_consumption_desc', icon: '📊', phase: 4, inBottomBar: false },
   { id: 'site', path: '/site', navKey: 'nav_site', titleKey: 'card_site_title', descKey: 'card_site_desc', icon: '📍', phase: 10, inBottomBar: false },
@@ -27,7 +28,7 @@ export const SECTIONS: Section[] = [
   { id: 'equipment', path: '/equipment', navKey: 'nav_equipment', titleKey: 'card_equipment_title', descKey: 'card_equipment_desc', icon: '🔌', phase: 7, inBottomBar: false },
   { id: 'rules', path: '/rules', navKey: 'nav_rules', titleKey: 'nav_rules', descKey: 'rulesNotice', icon: '📜', phase: 7, inBottomBar: false },
   { id: 'feedback', path: '/feedback', navKey: 'nav_feedback', titleKey: 'card_feedback_title', descKey: 'card_feedback_desc', icon: '✉', phase: 11, inBottomBar: false },
-  { id: 'report', path: '/report', navKey: 'nav_report', titleKey: 'card_report_title', descKey: 'card_report_desc', icon: '📄', phase: 8, inBottomBar: true },
+  { id: 'report', path: '/report', navKey: 'nav_report', titleKey: 'card_report_title', descKey: 'card_report_desc', icon: '📄', phase: 8, inBottomBar: false },
 ]
 
 /** Unique routes (some cards share a page, e.g. bills + consumption analysis). */

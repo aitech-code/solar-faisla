@@ -26,7 +26,7 @@ describe('Samsung Internet', () => {
   })
   it('builds a Chrome link that falls back to the normal page', () => {
     expect(openInChromeUrl(`${APP_URL}/`)).toBe(
-      `intent://solar-faisla.zeeshan4801.workers.dev/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(`${APP_URL}/`)};end`,
+      `intent://solar-faisla.aitech-code.workers.dev/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(`${APP_URL}/`)};end`,
     )
   })
 })

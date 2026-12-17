@@ -20,6 +20,13 @@ export function DashboardPage() {
         >
           {t('startButton')}
         </Link>
+        <Link
+          to="/assistant"
+          className="ms-2 mt-4 inline-flex min-h-12 items-center rounded-xl bg-white/15 px-5 font-bold text-white ring-1 ring-white/40 hover:bg-white/25"
+        >
+          <span aria-hidden="true">✨&nbsp;</span>
+          {t('nav_assistant')}
+        </Link>
       </section>
 
       <InstallCard />

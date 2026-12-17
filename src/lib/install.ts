@@ -5,7 +5,7 @@
   so we show the Share → Add to Home Screen steps instead.
 */
 
-export const APP_URL = 'https://solar-faisla.zeeshan4801.workers.dev'
+export const APP_URL = 'https://solar-faisla.aitech-code.workers.dev'
 export const INSTALL_DISMISSED_KEY = 'solar-faisla:installDismissed:v1'
 
 export type InstallPlatform = 'ios' | 'android' | 'desktop'

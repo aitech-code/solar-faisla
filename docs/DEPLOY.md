@@ -12,11 +12,11 @@ Every calculation runs on the phone. Offline, the app uses its built-in verified
 
 ## Step 1: Publish on Cloudflare (free) — done
 
-**Live link:** https://solar-faisla.zeeshan4801.workers.dev
+**Live link:** https://solar-faisla.aitech-code.workers.dev
 
 How it is set up (Cloudflare Workers, static assets only):
 
-- Cloudflare dashboard → **Workers & Pages** → project **solar-faisla**, connected to GitHub **zeeshan4801/solar-faisla**, branch `main`.
+- Cloudflare dashboard → **Workers & Pages** → project **solar-faisla**, connected to GitHub **aitech-code/solar-faisla**, branch `main`.
 - Build command `npm run build`; deploy command `npx wrangler deploy`.
 - `wrangler.jsonc` (in the repo root) keeps the `workers.dev` link switched on and serves the app for every page address, so refreshing `/calculator` works.
 - Every `git push` to `main` rebuilds and updates the live site in about 1 minute.

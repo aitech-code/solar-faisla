@@ -1,12 +1,20 @@
 {
-  // Cloudflare settings for Solar Faisla (a static app: no server code).
+  // Cloudflare settings for Solar Faisla: the app (static files) + the AI agents (worker/index.ts).
   "name": "solar-faisla",
+  "main": "worker/index.ts",
   "compatibility_date": "2025-09-01",
-  // Keep the free solar-faisla.zeeshan4801.workers.dev address switched on.
+  // Keep the free solar-faisla.aitech-code.workers.dev address switched on.
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Opening /calculator, /report etc. directly serves the app instead of a 404.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Only the AI endpoints run worker code; every other request is a plain file.
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Groq model (change here if Groq retires it). The key is a SECRET: set GROQ_API_KEY in the Cloudflare dashboard.
+    "GROQ_MODEL": "qwen/qwen3.8-27b"
   }
 }

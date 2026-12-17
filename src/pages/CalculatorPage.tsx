@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { BillReader } from '../components/BillReader'
 import { NEPRA_PROSUMER_2026 } from '../data/regulations'
 import { CITIES, DISCOS, findCity, solarStatusFor } from '../data/cities'
 import { MONTHS_IN_YEAR } from '../engine/consumption'
@@ -134,6 +135,16 @@ export function CalculatorPage() {
 
       {/* Step 2 */}
       <Card title={t('calc_step2')}>
+        <BillReader
+          onApply={(r) => {
+            update({
+              months: r.months.map((m) => (m === null ? '' : String(m))),
+              ...(r.sanctionedLoadKW !== null ? { sanctionedLoadKW: String(r.sanctionedLoadKW) } : {}),
+              ...(r.phase ? { phase: r.phase } : {}),
+            })
+            setDemoUsed(false)
+          }}
+        />
         <p className="mb-3 text-sm text-slate-600">{t('calc_months_hint')}</p>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {Array.from({ length: MONTHS_IN_YEAR }, (_, i) => {

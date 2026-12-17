@@ -7,6 +7,7 @@
   Solar files: src/data/solar/<id>.json, made by `npm run fetch:pvgis`
   from scripts/cities.json (same ids and coordinates; a test checks this).
 */
+import { SOLAR_FILES } from './solarData'
 import { readSolarResource, type SolarResource, type SolarResourceStatus } from './solarResource'
 
 export type DiscoCode = 'KE' | 'LESCO' | 'FESCO' | 'IESCO' | 'MEPCO' | 'GEPCO' | 'PESCO' | 'QESCO' | 'HESCO' | 'SEPCO'
@@ -58,10 +59,9 @@ export const CITIES: City[] = [
 
 export const DEFAULT_CITY_ID = 'peshawar'
 
-const solarFiles = import.meta.glob('./solar/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
 
 export function solarStatusFor(cityId: string): SolarResourceStatus {
-  const raw = solarFiles[`./solar/${cityId}.json`]
+  const raw = SOLAR_FILES[cityId]
   if (raw === undefined) return { status: 'not_fetched' }
   const status = readSolarResource(raw)
   // A file must belong to the city it is named after.
