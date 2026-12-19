@@ -165,3 +165,34 @@ describe('Agent loop', () => {
     expect(parseJsonObject('no json')).toBeNull()
   })
 })
+
+import { groqChat, retryAfterSeconds } from './groq'
+
+describe('Groq busy retry', () => {
+  it('reads the wait time from header or body', () => {
+    expect(retryAfterSeconds('7', '')).toBe(7)
+    expect(retryAfterSeconds(null, 'Please try again in 2.5s.')).toBe(2.5)
+    expect(retryAfterSeconds(null, 'Please try again in 1m3s.')).toBe(63)
+    expect(retryAfterSeconds(null, 'try again in 450ms')).toBe(0.45)
+    expect(retryAfterSeconds(null, 'nothing')).toBeNull()
+  })
+
+  const ok = () => new Response(JSON.stringify({ choices: [{ message: { role: 'assistant', content: 'hi' } }] }), { status: 200 })
+  const busy = (after: string) => new Response('rate limit', { status: 429, headers: { 'retry-after': after } })
+
+  it('waits and retries a 429, then succeeds', async () => {
+    const answers = [busy('3'), ok()]
+    const waits: number[] = []
+    const chat = groqChat('k', 'm', (async () => answers.shift()!) as unknown as typeof fetch, async (ms) => { waits.push(ms) })
+    const r = await chat({ messages: [] })
+    expect(r.message.content).toBe('hi')
+    expect(waits).toEqual([3000])
+  })
+
+  it('gives up when the wait is too long', async () => {
+    const waits: number[] = []
+    const chat = groqChat('k', 'm', (async () => busy('3600')) as unknown as typeof fetch, async (ms) => { waits.push(ms) })
+    await expect(chat({ messages: [] })).rejects.toMatchObject({ status: 429 })
+    expect(waits).toEqual([])
+  })
+})

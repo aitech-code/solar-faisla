@@ -231,7 +231,7 @@ export function checkQuoteTool(a: Args) {
 
 export function lookupRulesTool(a: Args) {
   const query = typeof a.query === 'string' ? a.query.slice(0, 300) : ''
-  const hits = searchKnowledge(query)
+  const hits = searchKnowledge(query, 3)
   return hits.length
     ? { ok: true, results: hits.map((h) => ({ id: h.id, title: h.title, text: h.text, source: h.source })) }
     : { ok: true, results: [], note: 'Not covered by the app knowledge base. Say so and advise checking with the electricity company.' }

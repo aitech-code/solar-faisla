@@ -69,7 +69,7 @@ export async function runAgent(opts: {
   const max = opts.maxSteps ?? MAX_AGENT_STEPS
 
   for (let i = 0; i < max; i++) {
-    const res = await opts.chat({ messages, tools: TOOL_DEFINITIONS, tool_choice: 'auto', temperature: 0.2, max_tokens: 1200 })
+    const res = await opts.chat({ messages, tools: TOOL_DEFINITIONS, tool_choice: 'auto', temperature: 0.2, max_tokens: 800 })
     const msg = res.message
     const calls = msg.tool_calls ?? []
     if (calls.length === 0) {
