@@ -196,3 +196,29 @@ describe('Groq busy retry', () => {
     expect(waits).toEqual([])
   })
 })
+
+describe('Groq backup models', () => {
+  const ok = (content: string) => new Response(JSON.stringify({ choices: [{ message: { role: 'assistant', content } }] }), { status: 200 })
+  it('uses the next model when the first is busy', async () => {
+    const used: string[] = []
+    const f = (async (_u: string, init: RequestInit) => {
+      const m = JSON.parse(init.body as string).model as string
+      used.push(m)
+      return m === 'a' ? new Response('busy', { status: 429, headers: { 'retry-after': '20' } }) : ok('from b')
+    }) as unknown as typeof fetch
+    const r = await groqChat('k', ['a', 'b'], f, async () => {})({ messages: [] })
+    expect(r.message.content).toBe('from b')
+    expect(used).toEqual(['a', 'b'])
+  })
+  it('retries a broken tool call once', async () => {
+    const answers = [new Response('{"error":{"code":"tool_use_failed"}}', { status: 400 }), ok('fixed')]
+    const r = await groqChat('k', 'a', (async () => answers.shift()!) as unknown as typeof fetch, async () => {})({ messages: [] })
+    expect(r.message.content).toBe('fixed')
+  })
+  it('does not retry a wrong key', async () => {
+    let calls = 0
+    const f = (async () => { calls++; return new Response('bad key', { status: 401 }) }) as unknown as typeof fetch
+    await expect(groqChat('k', ['a', 'b'], f, async () => {})({ messages: [] })).rejects.toMatchObject({ status: 401 })
+    expect(calls).toBe(1)
+  })
+})

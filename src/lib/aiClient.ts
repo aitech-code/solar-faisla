@@ -43,8 +43,22 @@ export interface AgentReply {
   steps: AgentStep[]
   stoppedEarly: boolean
 }
-export const askAgent = (messages: AgentMessage[], language: 'en' | 'ur', context: string, f?: typeof fetch) =>
-  post<AgentReply>('/api/agent', { messages, language, context }, f)
+/** One quiet second try after a busy or failed answer, so the user rarely has to press Ask again. */
+export async function askAgent(
+  messages: AgentMessage[],
+  language: 'en' | 'ur',
+  context: string,
+  f?: typeof fetch,
+  pause: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+): Promise<AgentReply> {
+  try {
+    return await post<AgentReply>('/api/agent', { messages, language, context }, f)
+  } catch (e) {
+    if (!(e instanceof AiError) || (e.code !== 'busy' && e.code !== 'failed')) throw e
+    await pause(4000)
+    return post<AgentReply>('/api/agent', { messages, language, context }, f)
+  }
+}
 
 const MAX_EDGE = 1600
 /** Shrink a photo to at most 1600 px and re-encode as JPEG (smaller, strips EXIF location). */

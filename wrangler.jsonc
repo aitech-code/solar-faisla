@@ -15,6 +15,8 @@
   },
   "vars": {
     // Groq model (change here if Groq retires it). The key is a SECRET: set GROQ_API_KEY in the Cloudflare dashboard.
-    "GROQ_MODEL": "qwen/qwen3.8-27b"
+    "GROQ_MODEL": "qwen/qwen3.8-27b",
+    // Text-only backups with their own free limits, used by the AI adviser when the main model is busy.
+    "GROQ_FALLBACK_MODELS": "openai/gpt-oss-120b,openai/gpt-oss-20b"
   }
 }

@@ -6,13 +6,15 @@
 */
 import { MAX_AGENT_STEPS, parseJsonObject, runAgent, type ChatFn, type ChatMessage } from '../src/ai/agent'
 import { BILL_PROMPT, normalizeBillReading } from '../src/ai/billExtract'
-import { DEFAULT_GROQ_MODEL, GroqError, groqChat } from '../src/ai/groq'
+import { DEFAULT_FALLBACK_MODELS, DEFAULT_GROQ_MODEL, GroqError, groqChat } from '../src/ai/groq'
 import { QUOTE_PROMPT, normalizeQuoteReading } from '../src/ai/quoteExtract'
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> }
   GROQ_API_KEY?: string
   GROQ_MODEL?: string
+  /** Comma-separated text-only backup models, tried when the main model is busy. */
+  GROQ_FALLBACK_MODELS?: string
 }
 
 export const LIMITS = {
@@ -66,7 +68,13 @@ export async function handleApi(req: Request, env: Env, chatOverride?: ChatFn): 
   const origin = req.headers.get('origin')
   if (origin && origin !== url.origin) return json({ error: 'origin' }, 403)
   if (!key && !chatOverride) return json({ error: 'not_configured', message: 'AI is not set up yet (missing GROQ_API_KEY).' }, 503)
+  const fallbacks = (env.GROQ_FALLBACK_MODELS ?? DEFAULT_FALLBACK_MODELS.join(','))
+    .split(',')
+    .map((m) => m.trim())
+    .filter((m) => m && m !== model)
+  // Photos need the vision model; text questions can also use the backup models.
   const chat = chatOverride ?? groqChat(key as string, model)
+  const textChat = chatOverride ?? groqChat(key as string, [model, ...fallbacks])
 
   const body = await readBody(req)
   if (!body) return json({ error: 'bad_request', message: 'The request was too large or not valid.' }, 400)
@@ -96,7 +104,7 @@ export async function handleApi(req: Request, env: Env, chatOverride?: ChatFn): 
         return json({ error: 'bad_image', message: 'Please send a JPEG, PNG or WebP photo under 4 MB.' }, 400)
       }
       if (!image && !text?.trim()) return json({ error: 'bad_request', message: 'Send a photo or paste the quotation text.' }, 400)
-      const res = await chat({
+      const res = await (image ? chat : textChat)({
         messages: [
           { role: 'system', content: QUOTE_PROMPT },
           {
@@ -129,7 +137,7 @@ export async function handleApi(req: Request, env: Env, chatOverride?: ChatFn): 
       if (history.length === 0 || history[history.length - 1].role !== 'user') {
         return json({ error: 'bad_request', message: 'Ask a question first.' }, 400)
       }
-      const result = await runAgent({ chat, history, language, context, maxSteps: MAX_AGENT_STEPS })
+      const result = await runAgent({ chat: textChat, history, language, context, maxSteps: MAX_AGENT_STEPS })
       return json(result)
     }
 

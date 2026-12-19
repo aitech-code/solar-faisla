@@ -17,3 +17,12 @@ describe('aiClient', () => {
     expect(await codeOf(readBill('x', vi.fn().mockResolvedValue(res(500, {}))))).toBe('failed')
   })
 })
+
+describe('askAgent second try', () => {
+  it('tries once more after busy', async () => {
+    const answers = [new Response('{"error":"busy"}', { status: 429 }), new Response(JSON.stringify({ answer: 'ok', steps: [], stoppedEarly: false }), { status: 200 })]
+    const { askAgent } = await import('./aiClient')
+    const r = await askAgent([{ role: 'user', content: 'hi' }], 'en', '', (async () => answers.shift()!) as unknown as typeof fetch, async () => {})
+    expect(r.answer).toBe('ok')
+  })
+})

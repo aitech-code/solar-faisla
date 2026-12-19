@@ -27,41 +27,77 @@ export function retryAfterSeconds(header: string | null, body: string): number |
   return mins * 60 + val
 }
 
-/** Free-tier limits are per minute: wait and retry a "busy" (429) answer, but never longer than this in total. */
-export const RETRY_BUDGET_S = 40
-const MAX_RETRIES = 3
+/** Free-tier limits are per minute: never wait longer than this in total for one AI call. */
+export const RETRY_BUDGET_S = 30
+/** Text-only backup models with their own free-tier limits (used by the adviser and pasted quotes, never for photos). */
+export const DEFAULT_FALLBACK_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+/** A failure worth trying again: the model wrote a broken tool call, or Groq had a hiccup. */
+const isGlitch = (status: number, body: string) =>
+  status >= 500 || (status === 400 && /tool_use_failed|failed_generation|output_parse_failed/i.test(body))
+
+/**
+ * Chat with Groq. `model` may be a list: when the first model is busy (429) or glitches,
+ * the next one answers. If all are busy, wait the shortest time Groq asks for and go round again.
+ */
 export function groqChat(
   apiKey: string,
-  model: string,
+  model: string | string[],
   fetchImpl: typeof fetch = fetch,
   wait: (ms: number) => Promise<void> = sleep,
 ): ChatFn {
+  const models = (Array.isArray(model) ? model : [model]).filter(Boolean)
   return async (req: ChatRequest): Promise<ChatResponse> => {
     let waited = 0
-    for (let attempt = 0; ; attempt++) {
-      const res = await fetchImpl(GROQ_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, ...req }),
-      })
-      if (!res.ok) {
-        const body = await res.text().catch(() => '')
-        if (res.status === 429 && attempt < MAX_RETRIES) {
-          const s = Math.max(1, Math.ceil(retryAfterSeconds(res.headers.get('retry-after'), body) ?? 5 * (attempt + 1)))
-          if (waited + s <= RETRY_BUDGET_S) {
-            waited += s
-            await wait(s * 1000)
-            continue
+    let last: GroqError | null = null
+    for (let round = 0; round < 3; round++) {
+      let shortestWait = Infinity
+      for (const m of models) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const res = await fetchImpl(GROQ_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: m, ...req }),
+          })
+          if (res.ok) {
+            const json = (await res.json()) as { choices?: { message?: ChatResponse['message'] }[] }
+            const message = json.choices?.[0]?.message
+            if (message) return { message: { role: 'assistant', content: message.content ?? null, tool_calls: message.tool_calls } }
+            last = new GroqError('Groq returned no message', 502)
+            break
           }
+          const body = await res.text().catch(() => '')
+          last = new GroqError(`Groq (${m}) answered ${res.status}: ${body.slice(0, 300)}`, res.status)
+          if (res.status === 429) {
+            const s = Math.max(1, Math.ceil(retryAfterSeconds(res.headers.get('retry-after'), body) ?? 5))
+            shortestWait = Math.min(shortestWait, s)
+            // A wait of a second or two is cheaper than switching model; otherwise try the next model.
+            if (attempt === 0 && s <= 2 && waited + s <= RETRY_BUDGET_S) {
+              waited += s
+              await wait(s * 1000)
+              continue
+            }
+            break
+          }
+          if (isGlitch(res.status, body)) {
+            if (attempt === 0) {
+              await wait(800)
+              continue
+            }
+            break
+          }
+          throw last // e.g. 401 wrong key, 413 too large: retrying will not help
         }
-        throw new GroqError(`Groq answered ${res.status}: ${body.slice(0, 300)}`, res.status)
       }
-      const json = (await res.json()) as { choices?: { message?: ChatResponse['message'] }[] }
-      const message = json.choices?.[0]?.message
-      if (!message) throw new GroqError('Groq returned no message', 502)
-      return { message }
+      // Every model failed this round. If they were busy, wait the shortest time asked and go again.
+      if (last?.status === 429 && Number.isFinite(shortestWait) && waited + shortestWait <= RETRY_BUDGET_S) {
+        waited += shortestWait
+        await wait(shortestWait * 1000)
+        continue
+      }
+      break
     }
+    throw last ?? new GroqError('Groq did not answer', 502)
   }
 }
