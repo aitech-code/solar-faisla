@@ -3,6 +3,7 @@ import type { AgentStep } from '../ai/agent'
 import type { TranslationKey } from '../i18n/translations'
 import { useLanguage } from '../i18n/useLanguage'
 import { buildAgentContext } from '../lib/agentContext'
+import SimpleMarkdown from '../components/SimpleMarkdown'
 import { AiError, askAgent, type AgentMessage } from '../lib/aiClient'
 import { loadStoredForm } from '../lib/calculatorForm'
 import { loadStoredQuotes } from '../lib/savingsModel'
@@ -82,7 +83,9 @@ export function AssistantPage() {
         {turns.map((turn, i) => (
           <li key={i} className={'rounded-2xl p-4 ' + (turn.role === 'user' ? 'ms-8 bg-brand-700 text-white' : 'me-4 bg-white shadow-sm ring-1 ring-brand-100')}>
             <p className={'text-xs font-semibold ' + (turn.role === 'user' ? 'text-brand-100' : 'text-slate-600')}>{t(turn.role === 'user' ? 'as_you' : 'as_adviser')}</p>
-            <div className="mt-1 whitespace-pre-wrap leading-relaxed">{turn.content}</div>
+            <div className="mt-1 leading-relaxed">
+              {turn.role === 'user' ? <span className="whitespace-pre-wrap">{turn.content}</span> : <SimpleMarkdown text={turn.content} />}
+            </div>
             {turn.steps && turn.steps.length > 0 && (
               <details className="mt-3 rounded-lg bg-slate-50 p-2 text-sm text-slate-700">
                 <summary className="cursor-pointer font-semibold">
